@@ -88,12 +88,13 @@ def create_empty_dqn_env(
 ) -> gym.Env:
     """Create a Gymnasium MiniGrid env with a flat numeric DQN observation.
 
-    ``observe_pending_reward`` appends the delayed reward's countdown to the
-    observation (see ``PendingRewardObservationWrapper``).
+    ``observe_pending_reward`` exposes the delayed reward's countdown in the
+    appended pending-reward slots; when False those two slots stay zero so
+    observation shape matches across conditions (see ``PendingRewardObservationWrapper``).
     """
     env = _empty_env(env_id=env_id, seed=seed, delay=delay, render_mode=render_mode, max_steps=max_steps)
     env = DQNObservationWrapper(env)
-    return PendingRewardObservationWrapper(env, delay=delay) if observe_pending_reward else env
+    return PendingRewardObservationWrapper(env, delay=delay, enabled=observe_pending_reward)
 
 
 def create_keydoor_dqn_env(
@@ -159,6 +160,6 @@ def create_keydoor_dqn_env(
         env = StepPenaltyWrapper(env, penalty=step_penalty)
     env = SeedOnceWrapper(env, seed) if randomize.any else FixedSeedWrapper(env, seed)
     env = DQNObservationWrapper(env)
-    if reward_delay.observe_countdown:
-        env = PendingRewardObservationWrapper(env, delay=reward_delay.steps)
+    if delays_goal:
+        env = PendingRewardObservationWrapper(env, delay=reward_delay.steps, enabled=reward_delay.observe_countdown)
     return ActionMaskObservationWrapper(env)

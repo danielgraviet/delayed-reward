@@ -45,14 +45,20 @@ class PendingRewardObservationWrapper(gym.ObservationWrapper):
     observation: the agent cannot tell a step that will be paid from an
     identical-looking one that will not. With them, delay is a pure
     credit-assignment problem. Needs a ``DelayedRewardWrapper`` inside the stack.
+
+    When ``enabled=False``, the wrapper keeps the same ``+2`` observation
+    shape and fills those two slots with zeros so hidden-countdown and
+    observed-countdown runs share identical network dimensions and initial
+    weights.
     """
 
-    def __init__(self, env: gym.Env, *, delay: int) -> None:
+    def __init__(self, env: gym.Env, *, delay: int, enabled: bool = True) -> None:
         super().__init__(env)
         base = env.observation_space
         if not isinstance(base, spaces.Box):
             raise TypeError("PendingRewardObservationWrapper needs a flat Box observation")
         self._delay = delay
+        self._enabled = enabled
         self.observation_space = spaces.Box(
             low=np.concatenate([base.low, np.zeros(2, dtype=np.float32)]),
             high=np.concatenate([base.high, np.ones(2, dtype=np.float32)]),
@@ -60,6 +66,8 @@ class PendingRewardObservationWrapper(gym.ObservationWrapper):
         )
 
     def observation(self, observation: np.ndarray) -> np.ndarray:
+        if not self._enabled:
+            return np.concatenate([observation, np.zeros(2, dtype=np.float32)])
         remaining = self.env.get_wrapper_attr("steps_until_reward")
         pending = 0.0 if remaining is None else 1.0
         fraction_left = 0.0 if remaining is None else remaining / max(self._delay, 1)

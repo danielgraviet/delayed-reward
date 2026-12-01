@@ -50,6 +50,21 @@ def test_reset_clears_the_countdown() -> None:
     assert obs[-2:].tolist() == [0.0, 0.0]
 
 
+def test_hidden_countdown_keeps_shape_and_zeroes_slots_during_delay() -> None:
+    hidden = _env(3, observe=False)
+    observed = _env(3, observe=True)
+    try:
+        assert hidden.observation_space.shape == observed.observation_space.shape
+        obs, _ = hidden.reset()
+        assert obs[-2:].tolist() == [0.0, 0.0]
+        for action in (*PATH_TO_GOAL_5X5, SPIN, SPIN, SPIN):
+            obs, _reward, _terminated, _truncated, _info = hidden.step(action)
+            assert obs[-2:].tolist() == [0.0, 0.0]
+    finally:
+        hidden.close()
+        observed.close()
+
+
 def test_pending_reward_observation_needs_the_empty_env() -> None:
     with pytest.raises(ValueError, match="observe_pending_reward"):
         EnvSpec(kind=EnvKind.KEYDOOR, observe_pending_reward=True)

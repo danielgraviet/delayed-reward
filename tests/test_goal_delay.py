@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
-import pytest
+from pathlib import Path
 
-from delayed_reward.config import EnvKind, EnvSpec
+import numpy as np
+import pytest
+import torch as th
+from stable_baselines3 import DQN
+
+from delayed_reward.config import DQNParams, DQNTrialConfig, EnvKind, EnvSpec, EvalSpec
 from delayed_reward.environments.factory import create_keydoor_dqn_env
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
 from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
+from delayed_reward.experiments.dqn import train_trial
 
 LEFT, RIGHT, FORWARD, PICKUP, TOGGLE = 0, 1, 2, 3, 4
 PATH_TO_GOAL_6X6 = (
@@ -41,7 +47,7 @@ def _walk_to_goal_then_spin(delay: RewardDelay, spins: int) -> list[tuple[float,
     steps = []
     for action in (*PATH_TO_GOAL_6X6, *([LEFT] * spins)):
         obs, reward, terminated, _truncated, _info = env.step(action)
-        countdown = obs[-MASK_SIZE - 2 : -MASK_SIZE] if delay.observe_countdown else ()
+        countdown = obs[-MASK_SIZE - 2 : -MASK_SIZE]
         steps.append((round(float(reward), 4), terminated, tuple(round(float(v), 4) for v in countdown)))
         if terminated:
             break
@@ -53,14 +59,19 @@ def test_goal_delay_pays_key_at_pickup_and_goal_after_the_countdown() -> None:
     steps = _walk_to_goal_then_spin(RewardDelay(steps=2, target=DelayedReward.GOAL), spins=5)
 
     assert steps[PICKUP_STEP_INDEX][0] == SUBGOAL_REWARD
-    assert steps[GOAL_STEP_INDEX:] == [(0.0, False, ()), (0.0, False, ()), (1.0, True, ())]
+    assert steps[GOAL_STEP_INDEX:] == [
+        (0.0, False, (0.0, 0.0)),
+        (0.0, False, (0.0, 0.0)),
+        (1.0, True, (0.0, 0.0)),
+    ]
+    assert all(countdown == (0.0, 0.0) for _reward, _terminated, countdown in steps)
 
 
 def test_goal_delay_zero_pays_the_goal_on_arrival() -> None:
     steps = _walk_to_goal_then_spin(RewardDelay(steps=0, target=DelayedReward.GOAL), spins=5)
 
     assert len(steps) == GOAL_STEP_INDEX + 1
-    assert steps[GOAL_STEP_INDEX] == (1.0, True, ())
+    assert steps[GOAL_STEP_INDEX] == (1.0, True, (0.0, 0.0))
 
 
 def test_observed_countdown_counts_down_from_goal_contact() -> None:
@@ -69,6 +80,65 @@ def test_observed_countdown_counts_down_from_goal_contact() -> None:
 
     countdowns = [countdown for _reward, _terminated, countdown in steps]
     assert countdowns[GOAL_STEP_INDEX - 1 :] == [(0.0, 0.0), (1.0, 1.0), (1.0, 0.5), (0.0, 0.0)]
+
+
+def test_hidden_and_observed_match_shape_observations_and_weights_at_delay_zero(tmp_path: Path) -> None:
+    """Hidden and observed countdown runs share obs shape, delay=0 obs, and trained weights for the same seed."""
+    hidden_env = create_keydoor_dqn_env(
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        seed=0,
+        reward_delay=RewardDelay(steps=0, target=DelayedReward.GOAL, observe_countdown=False),
+    )
+    observed_env = create_keydoor_dqn_env(
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        seed=0,
+        reward_delay=RewardDelay(steps=0, target=DelayedReward.GOAL, observe_countdown=True),
+    )
+    try:
+        assert hidden_env.observation_space.shape == observed_env.observation_space.shape
+        hidden_obs, _ = hidden_env.reset()
+        observed_obs, _ = observed_env.reset()
+        assert np.array_equal(hidden_obs, observed_obs)
+        for action in PATH_TO_GOAL_6X6:
+            hidden_obs, *_ = hidden_env.step(action)
+            observed_obs, *_ = observed_env.step(action)
+            assert np.array_equal(hidden_obs, observed_obs)
+    finally:
+        hidden_env.close()
+        observed_env.close()
+
+    base_env = EnvSpec(
+        kind=EnvKind.KEYDOOR,
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        delay=0,
+        max_steps=40,
+        delayed_reward=DelayedReward.GOAL,
+    )
+    for name, observe in (("hidden", False), ("observed", True)):
+        config = DQNTrialConfig(
+            env=EnvSpec(
+                kind=base_env.kind,
+                env_id=base_env.env_id,
+                delay=base_env.delay,
+                max_steps=base_env.max_steps,
+                delayed_reward=base_env.delayed_reward,
+                observe_pending_reward=observe,
+            ),
+            params=DQNParams(learning_starts=50, batch_size=16, train_freq=4),
+            eval=EvalSpec(every_episodes=None),
+            total_timesteps=200,
+            schedule_timesteps=200,
+            seed=100,
+        )
+        trial_dir = tmp_path / name
+        trial_dir.mkdir()
+        train_trial(config, trial_dir)
+
+    hidden_state = DQN.load(tmp_path / "hidden" / "model").q_net.state_dict()
+    observed_state = DQN.load(tmp_path / "observed" / "model").q_net.state_dict()
+    assert hidden_state.keys() == observed_state.keys()
+    for key in hidden_state:
+        assert th.equal(hidden_state[key], observed_state[key])
 
 
 def test_key_reward_is_the_default_delay_on_keydoor() -> None:

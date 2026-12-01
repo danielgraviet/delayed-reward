@@ -1,4 +1,4 @@
-# Ticket 01: Expose `--gamma` and Core DQN Hyperparameters on the CLI
+# Ticket 01: Expose `--gamma` and Core DQN Hyperparameters on the CLI COMPLETED BY KIMI K3 4:30 PM DEC 1ST
 
 ## Research Motivation
 
