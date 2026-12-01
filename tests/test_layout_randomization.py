@@ -8,13 +8,16 @@ import json
 from pathlib import Path
 from typing import Any
 
+import gymnasium as gym
+import numpy as np
 import pytest
 from minigrid.core.world_object import Door, Floor, Key
+from minigrid.wrappers import FullyObsWrapper, ReseedWrapper
 
 from delayed_reward.cli import dqn_sweep
 from delayed_reward.cli.dqn import dqn_config_from_args
 from delayed_reward.environments.factory import create_keydoor_dqn_env
-from delayed_reward.environments.layout import NO_RANDOMIZATION, LayoutRandomization
+from delayed_reward.environments.layout import NO_RANDOMIZATION, FixedSeedWrapper, LayoutRandomization
 from delayed_reward.environments.rectangular import RectangularDoorKeyEnv
 from delayed_reward.environments.registry import (
     HALLWAY_KEYDOOR_ENV_ID,
@@ -65,6 +68,22 @@ def test_base_case_is_identical_for_every_episode_and_seed():
     layouts = [layout for seed in range(5) for layout in _episodes(seed=seed, episodes=20)]
     for layout in layouts:
         assert {k: layout[k] for k in HALLWAY_FIXED} == HALLWAY_FIXED
+
+
+def test_fixed_seed_wrapper_matches_minigrid_reseeding():
+    fixed = FixedSeedWrapper(FullyObsWrapper(gym.make(KEYDOOR_ENV_ID)), seed=19)
+    reference = ReseedWrapper(FullyObsWrapper(gym.make(KEYDOOR_ENV_ID)), seeds=(19,))
+    try:
+        for caller_seed in (None, 100, 200, None):
+            expected, _ = reference.reset()
+            actual, _ = fixed.reset(seed=caller_seed)
+            np.testing.assert_array_equal(actual["image"], expected["image"])
+            assert actual["direction"] == expected["direction"]
+            assert actual["mission"] == expected["mission"]
+            assert _layout(fixed) == _layout(reference)
+    finally:
+        fixed.close()
+        reference.close()
 
 
 @pytest.mark.parametrize("randomize", ALL_TOGGLES, ids=_toggle_id)

@@ -5,14 +5,19 @@ from __future__ import annotations
 from typing import Any
 
 import gymnasium as gym
-from minigrid.wrappers import FullyObsWrapper, ReseedWrapper
+from minigrid.wrappers import FullyObsWrapper
 
 from delayed_reward.environments.action_mask import ActionMaskObservationWrapper
 from delayed_reward.environments.adapter import MinigridAdapter
 from delayed_reward.environments.binary_reward import BinarySuccessRewardWrapper
 from delayed_reward.environments.delayed_reward import DelayedRewardWrapper
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
-from delayed_reward.environments.layout import NO_RANDOMIZATION, LayoutRandomization, SeedOnceWrapper
+from delayed_reward.environments.layout import (
+    NO_RANDOMIZATION,
+    FixedSeedWrapper,
+    LayoutRandomization,
+    SeedOnceWrapper,
+)
 from delayed_reward.environments.nav_actions import NavActionWrapper
 from delayed_reward.environments.observation import DQNObservationWrapper, PendingRewardObservationWrapper
 from delayed_reward.environments.pose_encoder import PoseEncoder
@@ -45,7 +50,7 @@ def _empty_env(*, env_id: str, seed: int, delay: int, render_mode: str | None, m
     env = FullyObsWrapper(env)
     env = BinarySuccessRewardWrapper(env)
     env = DelayedRewardWrapper(env, delay=delay)
-    return ReseedWrapper(env, seeds=(seed,))
+    return FixedSeedWrapper(env, seed)
 
 
 def create_empty_env(
@@ -152,7 +157,7 @@ def create_keydoor_dqn_env(
         env = DelayedRewardWrapper(env, delay=reward_delay.steps)
     if step_penalty:
         env = StepPenaltyWrapper(env, penalty=step_penalty)
-    env = SeedOnceWrapper(env, seed) if randomize.any else ReseedWrapper(env, seeds=(seed,))
+    env = SeedOnceWrapper(env, seed) if randomize.any else FixedSeedWrapper(env, seed)
     env = DQNObservationWrapper(env)
     if reward_delay.observe_countdown:
         env = PendingRewardObservationWrapper(env, delay=reward_delay.steps)

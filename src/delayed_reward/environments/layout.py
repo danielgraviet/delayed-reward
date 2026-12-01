@@ -53,11 +53,23 @@ class LayoutRandomization:
 NO_RANDOMIZATION = LayoutRandomization()
 
 
+class FixedSeedWrapper(gym.Wrapper):
+    """Reset to one configured seed every episode, ignoring caller-provided seeds."""
+
+    def __init__(self, env: gym.Env, seed: int) -> None:
+        super().__init__(env)
+        self._fixed_seed = seed
+
+    def reset(self, *, seed: int | None = None, options: dict[str, Any] | None = None):
+        del seed
+        return self.env.reset(seed=self._fixed_seed, options=options)
+
+
 class SeedOnceWrapper(gym.Wrapper):
     """Seed only the first ``reset()`` so the env's RNG advances across episodes.
 
-    The counterpart of MiniGrid's ``ReseedWrapper``, which reseeds every reset
-    and therefore makes every episode identical. An explicit ``seed`` passed to
+    The counterpart of ``FixedSeedWrapper``, which reseeds every reset and
+    therefore makes every episode identical. An explicit ``seed`` passed to
     ``reset`` (e.g. by Stable-Baselines3) still takes precedence.
     """
 

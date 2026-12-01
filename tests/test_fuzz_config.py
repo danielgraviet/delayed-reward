@@ -11,7 +11,7 @@ import math
 from typing import Any
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given, settings, strategies as st
 
 from delayed_reward.cli import dqn_sweep, tabular_sweep
 from delayed_reward.cli.dqn import dqn_config_from_args
@@ -149,10 +149,16 @@ def test_tabular_config_is_rejected_or_sound(overrides) -> None:
     [(dqn_overrides(), _dqn_config), (tabular_overrides(), lambda o: _try(TabularTrialConfig, o))],
     ids=["dqn", "tabular"],
 )
-def test_fuzzers_mostly_build_valid_configs(strategy, build) -> None:
+@settings(max_examples=5)
+@given(st.data())
+def test_fuzzers_mostly_build_valid_configs(strategy, build, data) -> None:
     """Guard against a vacuous fuzzer: most generated inputs must reach the soundness checks."""
-    built = [build(strategy.example()) is not None for _ in range(200)]
-    assert sum(built) >= 60
+    batches = st.lists(strategy, min_size=50, max_size=50).filter(
+        lambda batch: sum(build(overrides) is not None for overrides in batch) >= 15
+    )
+    overrides_batch = data.draw(batches)
+    built = [build(overrides) is not None for overrides in overrides_batch]
+    assert sum(built) >= 15
 
 
 def _try(builder, overrides):

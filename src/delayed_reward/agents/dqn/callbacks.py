@@ -121,7 +121,7 @@ class GreedyEvalCallback(BaseCallback):
     episodes.
 
     By default the environment is reseeded to the same fixed layout every
-    episode (see ``ReseedWrapper`` in ``environments/factory.py``), so a greedy
+    episode (see ``FixedSeedWrapper`` in ``environments/factory.py``), so a greedy
     policy's rollout is itself deterministic -- there's no layout or
     start-state randomness left once exploration is off. That's why
     ``spec.episodes`` defaults to 1: running it more times would just repeat

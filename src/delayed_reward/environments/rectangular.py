@@ -80,7 +80,7 @@ class RectangularDoorKeyEnv(MiniGridEnv):
     agent's side of the wall and never share a cell, and a random wall is
     drawn to the right of a fixed key and start. Per-episode randomness needs
     the env's RNG to advance between episodes, so wrap the env in
-    ``SeedOnceWrapper`` rather than ``ReseedWrapper``; the seed then only makes
+    ``SeedOnceWrapper`` rather than ``FixedSeedWrapper``; the seed then only makes
     the sequence of episodes reproducible.
 
     ``door_pos`` is ``(wall column, door row)``. The goal is always in the
