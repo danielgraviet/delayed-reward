@@ -1,4 +1,4 @@
-# Ticket 04: Measure `optimal_steps` by Steps-to-Goal Rather Than Steps-to-Termination
+# Ticket 04: Measure `optimal_steps` by Steps-to-Goal Rather Than Steps-to-Termination COMPLETED BY KIMI K3 4:30 PM DEC 1ST
 
 ## Research Motivation
 

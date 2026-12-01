@@ -97,6 +97,14 @@ def add_dqn_args(parser: argparse.ArgumentParser) -> None:
         help="Double DQN targets: the online net picks the next action, the target net scores it",
     )
     parser.add_argument("--learning-rate", type=float, default=1e-3, help="Initial Adam learning rate")
+    parser.add_argument("--gamma", type=float, default=0.995, help="Discount factor in [0, 1]")
+    parser.add_argument("--buffer-size", type=int, default=150_000, help="Replay buffer capacity in transitions")
+    parser.add_argument(
+        "--target-update-interval",
+        type=int,
+        default=1_000,
+        help="Target network synchronization period in timesteps",
+    )
     parser.add_argument(
         "--lr-schedule",
         type=LRSchedule,
@@ -176,6 +184,9 @@ def dqn_config_from_args(args: argparse.Namespace) -> DQNTrialConfig:
                 lr_schedule=args.lr_schedule,
                 lr_final=args.lr_final,
                 double_dqn=args.double_dqn,
+                gamma=args.gamma,
+                buffer_size=args.buffer_size,
+                target_update_interval=args.target_update_interval,
             ),
             eval=EvalSpec(
                 every_episodes=args.eval_every_episodes or None,

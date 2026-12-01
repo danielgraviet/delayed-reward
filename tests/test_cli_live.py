@@ -76,9 +76,31 @@ def test_dqn_sweep_runs_resumes_and_refuses_changed_settings(tmp_path: Path) -> 
     assert (run_dir / "learning_curves.png").is_file()
 
 
-def test_sequential_dqn_cli(tmp_path: Path) -> None:
-    result = _cli("dqn", *TINY_DQN, "--delay", "2", "--trials", "1", "--results-dir", str(tmp_path))
-    _trial_files(_run_dir(result.stdout), [2], 1)
+def test_sequential_dqn_cli_records_core_hyperparameters(tmp_path: Path) -> None:
+    result = _cli(
+        "dqn",
+        *TINY_DQN,
+        "--gamma",
+        "0.99",
+        "--buffer-size",
+        "5000",
+        "--target-update-interval",
+        "250",
+        "--delay",
+        "2",
+        "--trials",
+        "1",
+        "--results-dir",
+        str(tmp_path),
+    )
+    run_dir = _run_dir(result.stdout)
+    _trial_files(run_dir, [2], 1)
+    config = json.loads((run_dir / "delay_2" / "trial_0" / "summary.json").read_text())["config"]
+    assert {key: config[key] for key in ("gamma", "buffer_size", "target_update_interval")} == {
+        "gamma": 0.99,
+        "buffer_size": 5000,
+        "target_update_interval": 250,
+    }
 
 
 def test_tabular_sweep_and_sequential_cli(tmp_path: Path) -> None:
