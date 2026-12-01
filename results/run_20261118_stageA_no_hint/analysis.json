@@ -1,0 +1,25 @@
+{
+  "sustain_evals": 3,
+  "delays": [
+    {
+      "delay": 0,
+      "n_trials": 10,
+      "n_solved": 8,
+      "median_time_to_solve": 308961,
+      "solve_times": [
+        793907,
+        500602,
+        306485,
+        null,
+        229329,
+        308961,
+        null,
+        268118,
+        359567,
+        278951
+      ],
+      "final_success_rate": 0.6,
+      "mean_stability": 0.5894668738447809
+    }
+  ]
+}

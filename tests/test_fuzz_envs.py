@@ -11,6 +11,7 @@ from delayed_reward.environments.factory import create_empty_dqn_env, create_key
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
 from delayed_reward.environments.layout import LayoutRandomization
 from delayed_reward.environments.registry import HALLWAY_KEYDOOR_ENV_ID, KEYDOOR_DISTRACTOR_ENV_ID
+from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
 from delayed_reward.environments.unwrap import minigrid_env
 
 N_KEYDOOR_ACTIONS = len(KeyDoorActionWrapper.ACTIONS)
@@ -25,19 +26,24 @@ def _core_state(env) -> tuple:
 
 @given(
     env_id=st.sampled_from([HALLWAY_KEYDOOR_ENV_ID, KEYDOOR_DISTRACTOR_ENV_ID]),
-    delay=st.integers(0, 30),
+    reward_delay=st.builds(RewardDelay, steps=st.integers(0, 30), target=st.just(DelayedReward.KEY))
+    | st.builds(
+        RewardDelay, steps=st.integers(0, 30), target=st.just(DelayedReward.GOAL), observe_countdown=st.booleans()
+    ),
     subgoal_reward=st.sampled_from([0.0, 0.3, 1.0]),
     step_penalty=st.sampled_from([0.0, 0.001]),
     randomize=st.builds(LayoutRandomization, st.booleans(), st.booleans(), st.booleans()),
     seed=st.integers(0, 2**16),
     actions=st.lists(st.integers(0, N_KEYDOOR_ACTIONS - 1), min_size=1, max_size=120),
 )
-def test_keydoor_stack_invariants(*, env_id, delay, subgoal_reward, step_penalty, randomize, seed, actions) -> None:
+def test_keydoor_stack_invariants(
+    *, env_id, reward_delay, subgoal_reward, step_penalty, randomize, seed, actions
+) -> None:
     """Across episodes: valid observations, finite bounded returns, one subgoal payout, masked actions are no-ops."""
     env = create_keydoor_dqn_env(
         env_id=env_id,
         seed=seed,
-        delay=delay,
+        reward_delay=reward_delay,
         subgoal_reward=subgoal_reward,
         max_steps=MAX_STEPS,
         step_penalty=step_penalty,

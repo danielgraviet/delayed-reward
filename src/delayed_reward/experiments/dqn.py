@@ -25,7 +25,7 @@ def build_dqn_env(spec: EnvSpec, *, seed: int, render_mode: str | None = None) -
         return create_keydoor_dqn_env(
             env_id=spec.env_id,
             seed=seed,
-            delay=spec.delay,
+            reward_delay=spec.reward_delay,
             subgoal_reward=spec.subgoal_reward,
             render_mode=render_mode,
             max_steps=spec.max_steps,
@@ -38,6 +38,7 @@ def build_dqn_env(spec: EnvSpec, *, seed: int, render_mode: str | None = None) -
         delay=spec.delay,
         render_mode=render_mode,
         max_steps=spec.max_steps,
+        observe_pending_reward=spec.observe_pending_reward,
     )
 
 

@@ -1,0 +1,8 @@
+RUN_DIR /root/results/run_20261118_stageB_pilot_observed
+ENV MiniGrid-DoorKey-Hallway-20x6-v0 DELAYS [128] TRIALS 3 WORKERS 1 RANDOMIZE none PENDING 1 SKIPPED 0
+/usr/local/lib/python3.13/site-packages/minigrid/wrappers.py:60: UserWarning: [33mWARN: A seed has been passed to `ReseedWrapper.reset` which is ignored.[0m
+  logger.warn(
+trial=0 episodes=898 last_100_mean_return=-1.063 device=cpu sustained_optimal_timestep=None path=/root/results/run_20261118_stageB_pilot_observed/delay_128/trial_0
+DONE delay=128 trial=0 /root/results/run_20261118_stageB_pilot_observed/delay_128/trial_0
+TIME_TO_OPTIMAL delay=128 sustained=0/1 censored=1 median=None
+All DQN trials finished under /root/results/run_20261118_stageB_pilot_observed

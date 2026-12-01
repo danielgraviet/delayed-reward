@@ -1,7 +1,8 @@
-"""Delayed subgoal reward relabeling, checked inside SB3's real ``learn`` loop.
+"""Where a delayed key reward is stored in a real SB3 replay buffer.
 
-SB3 calls callbacks before it stores each step's transition, so the only honest
-test drives ``model.learn`` and then reads the replay buffer it filled.
+Each test runs ``model.learn`` with exploration only, then inspects the filled
+replay buffer. A key-pickup transition is recognized from its stored state: the
+key is on the grid before the step and gone after it.
 """
 
 from __future__ import annotations
@@ -10,95 +11,89 @@ from dataclasses import dataclass
 
 import numpy as np
 import pytest
-from stable_baselines3.common.callbacks import BaseCallback
+from minigrid.core.constants import OBJECT_TO_IDX
 
 from delayed_reward.agents.dqn.callbacks import EpisodeMetricsCallback
 from delayed_reward.agents.dqn.model import build_model
 from delayed_reward.config import DQNParams, DQNTrialConfig, EnvKind, EnvSpec, RewardAttribution
+from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
 from delayed_reward.environments.registry import HALLWAY_KEYDOOR_ENV_ID
 from delayed_reward.experiments.dqn import build_dqn_env
 
 PENALTY = 0.001
-SUBGOAL = 0.3
+SUBGOAL_REWARD = 0.3
 STEPS = 6_000
+POSE_VALUES = 6
+KEY = OBJECT_TO_IDX["key"]
 
 
-@dataclass
-class _Step:
-    slot: int
-    picked_up: bool
-    delivered: bool
+@dataclass(frozen=True)
+class ReplayContents:
+    """The rewards a run stored, and which stored transitions picked up the key."""
+
+    rewards: np.ndarray
+    is_pickup: np.ndarray
 
 
-class _SlotRecorder(BaseCallback):
-    """Remember, per step, which replay slot SB3 is about to store that step's transition in."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.steps: list[_Step] = []
-
-    def _on_step(self) -> bool:
-        info = self.locals["infos"][0]
-        buffer = self.model.replay_buffer  # type: ignore[attr-defined]
-        self.steps.append(
-            _Step(
-                slot=buffer.pos, picked_up=bool(info.get("subgoal_reached")), delivered="subgoal_reward_amount" in info
-            )
-        )
-        return True
+def _key_on_grid(observations: np.ndarray) -> np.ndarray:
+    grid_values = observations.shape[1] - POSE_VALUES - len(KeyDoorActionWrapper.ACTIONS)
+    cells = observations[:, :grid_values].reshape(len(observations), -1, 3)
+    return (cells[:, :, 0] == KEY).any(axis=1)
 
 
-def _collect(attribution: RewardAttribution, delay: int) -> tuple[np.ndarray, list[_Step]]:
-    """Fill a real replay buffer with exploration-only steps (no gradient updates) and return it."""
-    config = DQNTrialConfig(
-        env=EnvSpec(
-            kind=EnvKind.KEYDOOR,
-            env_id=HALLWAY_KEYDOOR_ENV_ID,
-            max_steps=200,
-            delay=delay,
-            subgoal_reward=SUBGOAL,
-            step_penalty=PENALTY,
-        ),
-        total_timesteps=STEPS,
-        params=DQNParams(learning_starts=STEPS + 1),
-        seed=3,
+def _replay_after_exploring(attribution: RewardAttribution, *, delay: int) -> ReplayContents:
+    env = EnvSpec(
+        kind=EnvKind.KEYDOOR,
+        env_id=HALLWAY_KEYDOOR_ENV_ID,
+        max_steps=200,
+        delay=delay,
+        subgoal_reward=SUBGOAL_REWARD,
+        step_penalty=PENALTY,
     )
-    model = build_model(config, build_dqn_env(config.env, seed=config.trial_seed))
-    recorder = _SlotRecorder()
-    model.learn(STEPS, callback=[EpisodeMetricsCallback(reward_attribution=attribution), recorder])
-    assert model.replay_buffer is not None
-    return model.replay_buffer.rewards[:STEPS, 0].copy(), recorder.steps
+    config = DQNTrialConfig(env=env, total_timesteps=STEPS, params=DQNParams(learning_starts=STEPS + 1), seed=3)
+    model = build_model(config, build_dqn_env(env, seed=config.trial_seed))
+    model.learn(STEPS, callback=EpisodeMetricsCallback(reward_attribution=attribution))
+    buffer = model.replay_buffer
+    assert buffer is not None
+    before, after = buffer.observations[:STEPS, 0], buffer.next_observations[:STEPS, 0]
+    return ReplayContents(
+        rewards=buffer.rewards[:STEPS, 0].copy(),
+        is_pickup=_key_on_grid(before) & ~_key_on_grid(after),
+    )
+
+
+def _carries_subgoal_reward(rewards: np.ndarray) -> np.ndarray:
+    return np.isclose(rewards, SUBGOAL_REWARD - PENALTY)
 
 
 @pytest.mark.parametrize("delay", [1, 4])
-def test_origin_moves_the_delayed_reward_onto_the_pickup_transition(delay: int) -> None:
-    rewards, steps = _collect(RewardAttribution.ORIGIN, delay)
-    pickups = [s for s in steps if s.picked_up]
-    deliveries = [s for s in steps if s.delivered]
-    assert len(pickups) >= 3
-    for step in pickups:
-        assert rewards[step.slot] == pytest.approx(SUBGOAL - PENALTY)
-    for step in deliveries:
-        assert rewards[step.slot] <= -PENALTY + 1e-6
-    others = {s.slot for s in steps} - {s.slot for s in pickups}
-    assert not np.any(rewards[sorted(others)] > 0.5)
+def test_origin_stores_delayed_reward_on_pickup_transition(delay: int) -> None:
+    replay = _replay_after_exploring(RewardAttribution.ORIGIN, delay=delay)
+
+    assert replay.is_pickup.sum() >= 3
+    np.testing.assert_allclose(replay.rewards[replay.is_pickup], SUBGOAL_REWARD - PENALTY)
 
 
 @pytest.mark.parametrize("delay", [1, 4])
-def test_arrival_keeps_the_delayed_reward_where_it_arrived(delay: int) -> None:
-    rewards, steps = _collect(RewardAttribution.ARRIVAL, delay)
-    pickups = [s for s in steps if s.picked_up]
-    deliveries = [s for s in steps if s.delivered]
-    assert len(pickups) >= 3
-    for step in pickups:
-        assert rewards[step.slot] == pytest.approx(-PENALTY)
-    for step in deliveries:
-        assert rewards[step.slot] >= SUBGOAL - PENALTY - 1e-6
+def test_origin_leaves_no_subgoal_reward_or_debt_elsewhere(delay: int) -> None:
+    replay = _replay_after_exploring(RewardAttribution.ORIGIN, delay=delay)
+    others = replay.rewards[~replay.is_pickup]
+
+    assert not _carries_subgoal_reward(others).any()
+    assert others.min() >= -PENALTY - 1e-6
 
 
-def test_relabeling_conserves_total_reward() -> None:
-    """Same seed, same exploration: origin only moves reward between transitions."""
-    origin, _ = _collect(RewardAttribution.ORIGIN, 4)
-    arrival, _ = _collect(RewardAttribution.ARRIVAL, 4)
-    assert origin.sum() == pytest.approx(arrival.sum(), abs=1e-4)
-    assert not np.allclose(origin, arrival)
+@pytest.mark.parametrize("delay", [1, 4])
+def test_arrival_stores_delayed_reward_after_pickup(delay: int) -> None:
+    replay = _replay_after_exploring(RewardAttribution.ARRIVAL, delay=delay)
+
+    assert replay.is_pickup.sum() >= 3
+    np.testing.assert_allclose(replay.rewards[replay.is_pickup], -PENALTY)
+    assert _carries_subgoal_reward(replay.rewards[~replay.is_pickup]).sum() >= replay.is_pickup.sum() - 1
+
+
+def test_origin_and_arrival_store_the_same_total_reward() -> None:
+    origin = _replay_after_exploring(RewardAttribution.ORIGIN, delay=4)
+    arrival = _replay_after_exploring(RewardAttribution.ARRIVAL, delay=4)
+
+    assert origin.rewards.sum() == pytest.approx(arrival.rewards.sum(), abs=1e-4)

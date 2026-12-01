@@ -1,0 +1,93 @@
+version: 1
+
+project:
+  root: "."
+  source: ["src/"]
+  tests: ["tests/"]
+  exclude: ["**/__pycache__/**", "results/**"]
+
+git:
+  base_ref: "origin/main"
+  include_uncommitted: true
+  require_valid_base: true
+
+quality:
+  comments:
+    enabled: true
+    scope: "all_tests"
+    exceptions:
+      - path: "tests/test_action_mask.py"
+        reason: "noqa pragma for a side-effect import that registers MiniGrid envs; house rules allow tool pragmas"
+        allowed_lines: [10]
+      - path: "tests/test_delayed_reward.py"
+        reason: "noqa pragma for a side-effect import that registers MiniGrid envs; house rules allow tool pragmas"
+        allowed_lines: [11]
+      - path: "tests/test_subgoal_delayed_reward.py"
+        reason: "noqa pragma for a side-effect import that registers MiniGrid envs; house rules allow tool pragmas"
+        allowed_lines: [10]
+      - path: "tests/test_cli_live.py"
+        reason: "noqa pragma for the lazy daytona import in the opt-in Daytona smoke test"
+        allowed_lines: [133]
+  no_skipped_tests: true
+  no_focused_tests: true
+  no_empty_tests: true
+  no_trivial_assertions: true
+  skip_exceptions:
+    - path: "tests/test_cli_live.py"
+      test: "test_daytona_trial_round_trip"
+      reason: "daytona-marked smoke test skips without DAYTONA_API_KEY; only runs via make smoke-daytona or tg run live"
+  ruff: true
+  dependencies: true
+
+coverage:
+  enabled: true
+  branch: true
+  changed_lines_min: 90
+  changed_branches_min: 80
+  suites: ["unit"]
+
+mutation:
+  enabled: true
+  engine: "builtin"
+  scope: "changed_functions"
+  eligible_changed_lines_only: true
+  min_score: 80
+  max_mutants: 300
+  timeout_seconds: 1800
+  per_mutant_timeout_seconds: 240
+  workers: 2
+  suite: "mutants"
+
+suites:
+  unit:
+    args: ["tests", "-n", "0", "-q"]
+    timeout_seconds: 600
+  mutants:
+    args: ["tests", "-n", "0", "-q", "--ignore", "tests/test_codebase_rules.py"]
+    timeout_seconds: 600
+
+live:
+  enabled: false
+  marker: "daytona"
+  args: ["tests/test_cli_live.py", "-n", "0", "-m", "daytona", "-q"]
+  timeout_seconds: 900
+  required_env: ["DAYTONA_API_KEY"]
+  max_tests: 5
+  require_isolated_environment: true
+
+profiles:
+  fast:
+    checks: ["static", "unit", "coverage"]
+  full:
+    checks: ["static", "unit", "coverage", "mutation"]
+  live:
+    checks: ["static", "unit", "coverage", "mutation", "live"]
+
+reporting:
+  directory: ".testgate"
+  formats: ["json", "markdown", "console"]
+  redact_secrets: true
+  log_tail_lines: 100
+
+enforcement:
+  protected_paths: ["testgate.yaml", "pyproject.toml", ".github/workflows/testgate.yml"]

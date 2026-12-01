@@ -1,0 +1,44 @@
+{
+  "sustain_evals": 3,
+  "delays": [
+    {
+      "delay": 0,
+      "n_trials": 3,
+      "n_solved": 3,
+      "median_time_to_solve": 500602,
+      "solve_times": [
+        793907,
+        500602,
+        306485
+      ],
+      "final_success_rate": 1.0,
+      "mean_stability": 0.555952380952381
+    },
+    {
+      "delay": 16,
+      "n_trials": 3,
+      "n_solved": 1,
+      "median_time_to_solve": null,
+      "solve_times": [
+        null,
+        null,
+        596337
+      ],
+      "final_success_rate": 0.3333333333333333,
+      "mean_stability": 0.21476510067114093
+    },
+    {
+      "delay": 128,
+      "n_trials": 3,
+      "n_solved": 0,
+      "median_time_to_solve": null,
+      "solve_times": [
+        null,
+        null,
+        null
+      ],
+      "final_success_rate": 0.0,
+      "mean_stability": 0.06521739130434782
+    }
+  ]
+}

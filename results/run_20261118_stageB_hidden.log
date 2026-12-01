@@ -1,0 +1,218 @@
+RUN_DIR /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_hidden
+ENV MiniGrid-DoorKey-Hallway-20x6-v0 DELAYS [0, 1, 2, 4, 8, 16, 32, 64, 128, 256] TRIALS 10 SANDBOXES 30x2vCPU PENDING 100 SKIPPED 0
+Snapshot delayed-reward-cpu-2c4g-f657627219 already exists (state=snapshotstate.active)
+STARTED delay=2 trial=4 sandbox=f09b61e4-5bf4-4d2b-be95-260c53fddc1b
+STARTED delay=0 trial=7 sandbox=d8cfdf3a-79b5-49cf-8bb4-f364d158f535
+STARTED delay=1 trial=3 sandbox=ca774baa-3bc6-4094-98ce-e64772358a0c
+STARTED delay=0 trial=4 sandbox=32cb8116-0724-4dad-9d15-75474ee77f5d
+STARTED delay=1 trial=5 sandbox=48b0395b-2b67-4b1d-801c-ce3c15b3066b
+STARTED delay=2 trial=8 sandbox=b41a0d50-891b-4082-bd2e-383d4b660c25
+STARTED delay=2 trial=6 sandbox=02799062-c526-47af-9a63-42003293606f
+STARTED delay=0 trial=2 sandbox=7c360c1f-3827-404e-8433-132748884c1d
+STARTED delay=2 trial=2 sandbox=e1264d66-4cd7-47d3-8041-ebbc8e6b1df0
+STARTED delay=2 trial=7 sandbox=9f6818aa-739f-4c0c-8f56-35def25a3d46
+STARTED delay=0 trial=6 sandbox=10e8259e-01c1-4f4d-a7be-ad87d90b5d5e
+STARTED delay=2 trial=1 sandbox=388720e2-9700-4b16-b7cf-56b776728414
+STARTED delay=0 trial=0 sandbox=b3fb8247-b3f3-48d2-b694-39578825ad63
+STARTED delay=1 trial=4 sandbox=de4f5a97-47f6-437d-acc0-d282621b801e
+STARTED delay=0 trial=1 sandbox=80463d78-3307-4a42-9352-a8fb7a5151b4
+STARTED delay=2 trial=0 sandbox=c566cd58-9dde-4a2c-be43-b018cd9e59d8
+STARTED delay=0 trial=5 sandbox=8cdc53d5-ddb1-4d6c-ad0d-9647429f706d
+STARTED delay=2 trial=5 sandbox=42ad1f0a-45c1-4bfd-9192-7794a9d83569
+STARTED delay=1 trial=0 sandbox=15a1010b-0b58-43b0-b5cc-9a3d27ba560d
+STARTED delay=1 trial=9 sandbox=4f842f68-d3a1-481c-9fd9-6829ed224b33
+STARTED delay=0 trial=8 sandbox=ea012356-9d21-4475-8e70-e2e4e23ee4e9
+STARTED delay=2 trial=9 sandbox=ee359cd8-02d1-4a10-bd3b-45540ffb886e
+STARTED delay=0 trial=9 sandbox=8a9cf382-8da8-4f20-a00d-c8dd5aff44a2
+STARTED delay=1 trial=6 sandbox=2ed856f2-d0ac-4605-af61-2eed597f2685
+STARTED delay=1 trial=7 sandbox=764ac896-9f12-4f08-9557-ae6f34b961a5
+STARTED delay=1 trial=8 sandbox=a1e043ec-c412-41c8-af7b-3d3538979acb
+DONE delay=1 trial=7 results/run_20261118_stageB_hidden/delay_1/trial_7 (3.0 min)
+STARTED delay=4 trial=0 sandbox=bbc70ce9-eea5-4b2e-910c-1a2a415faf6a
+DONE delay=0 trial=4 results/run_20261118_stageB_hidden/delay_0/trial_4 (3.5 min)
+STARTED delay=1 trial=1 sandbox=ec2b9a01-f72e-411d-8485-50266f41e9ea
+STARTED delay=0 trial=3 sandbox=d8ce77fa-e2fa-43d6-87e6-7748f8e82886
+STARTED delay=1 trial=2 sandbox=e584888f-597b-4384-b531-075e0066dc98
+STARTED delay=2 trial=3 sandbox=bf88c65f-cda7-415a-9c8d-d42739d3fe64
+STARTED delay=4 trial=1 sandbox=3fc0be10-791a-499b-bd84-58d316534912
+DONE delay=0 trial=7 results/run_20261118_stageB_hidden/delay_0/trial_7 (4.0 min)
+STARTED delay=4 trial=2 sandbox=e6009fff-b872-4935-b6c0-85d69228b888
+DONE delay=2 trial=1 results/run_20261118_stageB_hidden/delay_2/trial_1 (5.0 min)
+DONE delay=0 trial=9 results/run_20261118_stageB_hidden/delay_0/trial_9 (5.0 min)
+STARTED delay=4 trial=3 sandbox=32a80218-cbe7-4e49-afac-a9dec200a0d9
+STARTED delay=4 trial=4 sandbox=5f3b6f86-96f0-4cc7-8141-c141bbd7f351
+DONE delay=1 trial=3 results/run_20261118_stageB_hidden/delay_1/trial_3 (5.5 min)
+DONE delay=0 trial=2 results/run_20261118_stageB_hidden/delay_0/trial_2 (5.5 min)
+STARTED delay=4 trial=5 sandbox=5200f2aa-98bb-47a3-88a4-1341ccef5dfa
+STARTED delay=4 trial=6 sandbox=f4b92109-c658-48e2-8bf9-d75ef9a40185
+DONE delay=0 trial=5 results/run_20261118_stageB_hidden/delay_0/trial_5 (5.6 min)
+DONE delay=2 trial=5 results/run_20261118_stageB_hidden/delay_2/trial_5 (5.6 min)
+STARTED delay=4 trial=7 sandbox=c67694c0-a363-4591-bfdb-88a065fcc645
+STARTED delay=4 trial=8 sandbox=c06b2577-4794-4afc-b723-9e553ffff0a5
+DONE delay=0 trial=8 results/run_20261118_stageB_hidden/delay_0/trial_8 (6.1 min)
+STARTED delay=4 trial=9 sandbox=9365dbb3-b6f9-4dbb-a987-19e0c0a30819
+DONE delay=2 trial=0 results/run_20261118_stageB_hidden/delay_2/trial_0 (6.6 min)
+STARTED delay=8 trial=0 sandbox=6aa45514-1388-4368-a3e8-75239eada02e
+DONE delay=0 trial=1 results/run_20261118_stageB_hidden/delay_0/trial_1 (8.1 min)
+STARTED delay=8 trial=1 sandbox=5bc2d7cd-4616-4855-836a-dade8a15953d
+DONE delay=1 trial=8 results/run_20261118_stageB_hidden/delay_1/trial_8 (8.5 min)
+STARTED delay=8 trial=2 sandbox=b43bbd8a-f2d2-4ae5-9f4a-8d7fc3251435
+DONE delay=1 trial=5 results/run_20261118_stageB_hidden/delay_1/trial_5 (9.5 min)
+STARTED delay=8 trial=3 sandbox=02e66d13-a022-4261-ba60-277cf83ba86d
+DONE delay=4 trial=5 results/run_20261118_stageB_hidden/delay_4/trial_5 (4.0 min)
+STARTED delay=8 trial=4 sandbox=28cab66c-5b7b-4cc5-a903-f5d0a8ba0e80
+DONE delay=2 trial=8 results/run_20261118_stageB_hidden/delay_2/trial_8 (11.0 min)
+STARTED delay=8 trial=5 sandbox=de1716fb-6604-4191-bcc6-e45e3f1806e2
+DONE delay=4 trial=7 results/run_20261118_stageB_hidden/delay_4/trial_7 (5.6 min)
+STARTED delay=8 trial=6 sandbox=47777e5c-a5f2-4190-a079-f6b4de67261d
+DONE delay=1 trial=1 results/run_20261118_stageB_hidden/delay_1/trial_1 (8.1 min)
+STARTED delay=8 trial=7 sandbox=df071bb6-c633-493d-be92-7fbe01fcbaaa
+DONE delay=1 trial=6 results/run_20261118_stageB_hidden/delay_1/trial_6 (12.0 min)
+STARTED delay=8 trial=8 sandbox=de9ae4ce-9410-4c82-be45-1a22411dff49
+DONE delay=4 trial=8 results/run_20261118_stageB_hidden/delay_4/trial_8 (7.0 min)
+STARTED delay=8 trial=9 sandbox=793814c1-c461-44de-a6a1-353b93d79068
+DONE delay=1 trial=4 results/run_20261118_stageB_hidden/delay_1/trial_4 (13.6 min)
+STARTED delay=16 trial=0 sandbox=89bc83a0-db14-48d6-b8af-b360fd1982b9
+DONE delay=0 trial=0 results/run_20261118_stageB_hidden/delay_0/trial_0 (14.1 min)
+STARTED delay=16 trial=1 sandbox=18e287e5-0211-44c1-98ad-a16d78fcf20b
+DONE delay=4 trial=0 results/run_20261118_stageB_hidden/delay_4/trial_0 (11.5 min)
+STARTED delay=16 trial=2 sandbox=5fa64c4a-596f-486d-a5dd-b7626903b5af
+DONE delay=2 trial=3 results/run_20261118_stageB_hidden/delay_2/trial_3 (12.6 min)
+DONE delay=8 trial=8 results/run_20261118_stageB_hidden/delay_8/trial_8 (4.1 min)
+STARTED delay=16 trial=4 sandbox=be262099-91d7-4478-8530-2f252afe0833
+STARTED delay=16 trial=3 sandbox=45a1a8dd-1c7e-4aec-a088-251aac623092
+DONE delay=1 trial=0 results/run_20261118_stageB_hidden/delay_1/trial_0 (16.6 min)
+STARTED delay=16 trial=5 sandbox=e9bfd8e0-a1d8-4547-a3f6-1d9757da8a6f
+DONE delay=4 trial=4 results/run_20261118_stageB_hidden/delay_4/trial_4 (11.6 min)
+STARTED delay=16 trial=6 sandbox=055d8876-f36e-4fcf-912d-c5a9e80d7cdc
+DONE delay=2 trial=2 results/run_20261118_stageB_hidden/delay_2/trial_2 (17.1 min)
+DONE delay=2 trial=6 results/run_20261118_stageB_hidden/delay_2/trial_6 (17.1 min)
+STARTED delay=16 trial=8 sandbox=d1abe79b-c8ce-4b6d-89a2-4c1e0bded938
+STARTED delay=16 trial=7 sandbox=af2ffa57-9ef6-4686-8117-60dc000e7fab
+DONE delay=8 trial=5 results/run_20261118_stageB_hidden/delay_8/trial_5 (6.1 min)
+STARTED delay=16 trial=9 sandbox=f2ce9a4e-326c-412a-827a-ca8821c967b7
+DONE delay=2 trial=4 results/run_20261118_stageB_hidden/delay_2/trial_4 (17.6 min)
+DONE delay=0 trial=6 results/run_20261118_stageB_hidden/delay_0/trial_6 (17.6 min)
+STARTED delay=32 trial=1 sandbox=feed8490-1b3d-4ca1-acbd-23b14b2f74a5
+STARTED delay=32 trial=0 sandbox=0c00be35-ae19-46ba-af1e-51c900534408
+DONE delay=1 trial=9 results/run_20261118_stageB_hidden/delay_1/trial_9 (17.7 min)
+DONE delay=2 trial=9 results/run_20261118_stageB_hidden/delay_2/trial_9 (17.7 min)
+DONE delay=2 trial=7 results/run_20261118_stageB_hidden/delay_2/trial_7 (17.7 min)
+STARTED delay=32 trial=3 sandbox=f3de2741-b16b-4017-9a93-b27169f794c7
+STARTED delay=32 trial=4 sandbox=d2be36e8-9fab-4e6d-96ba-6b6e3d644b41
+STARTED delay=32 trial=2 sandbox=5d796c02-818b-48a5-92c9-125a1032906c
+DONE delay=4 trial=2 results/run_20261118_stageB_hidden/delay_4/trial_2 (16.1 min)
+STARTED delay=32 trial=5 sandbox=6defea01-58ce-42aa-92d2-f77debd7cc73
+DONE delay=16 trial=5 results/run_20261118_stageB_hidden/delay_16/trial_5 (4.0 min)
+STARTED delay=32 trial=6 sandbox=c2cacad9-d910-409e-9708-55245e780eaa
+DONE delay=8 trial=0 results/run_20261118_stageB_hidden/delay_8/trial_0 (14.0 min)
+STARTED delay=32 trial=7 sandbox=c92dc922-c7f1-4532-a1e1-137a10eae01a
+DONE delay=0 trial=3 results/run_20261118_stageB_hidden/delay_0/trial_3 (17.7 min)
+DONE delay=1 trial=2 results/run_20261118_stageB_hidden/delay_1/trial_2 (17.7 min)
+STARTED delay=32 trial=8 sandbox=3981d52b-a2d1-4f6b-bf19-b515da2e5c11
+DONE delay=16 trial=3 results/run_20261118_stageB_hidden/delay_16/trial_3 (5.0 min)
+STARTED delay=64 trial=0 sandbox=d5e2d894-eb1c-4a2a-b356-956f3d79253c
+STARTED delay=32 trial=9 sandbox=82a4431e-22b1-499c-b100-4ca5a3c41cfe
+DONE delay=4 trial=6 results/run_20261118_stageB_hidden/delay_4/trial_6 (16.1 min)
+STARTED delay=64 trial=1 sandbox=7c3e3584-d3f7-4516-b70d-4ceea59139d1
+DONE delay=4 trial=1 results/run_20261118_stageB_hidden/delay_4/trial_1 (18.6 min)
+STARTED delay=64 trial=2 sandbox=77dc48d1-3564-4891-bfc9-78374c0d6ade
+DONE delay=4 trial=3 results/run_20261118_stageB_hidden/delay_4/trial_3 (18.1 min)
+STARTED delay=64 trial=3 sandbox=85a97b8d-3503-4804-972a-23fd1eb1dc9f
+DONE delay=4 trial=9 results/run_20261118_stageB_hidden/delay_4/trial_9 (18.2 min)
+STARTED delay=64 trial=4 sandbox=40c82403-2e8d-4d7f-a2c7-a9b6d5f4b9da
+DONE delay=32 trial=5 results/run_20261118_stageB_hidden/delay_32/trial_5 (4.5 min)
+STARTED delay=64 trial=5 sandbox=58525eee-b36d-4914-8f7b-24e9bfa4caf7
+DONE delay=32 trial=3 results/run_20261118_stageB_hidden/delay_32/trial_3 (7.5 min)
+STARTED delay=64 trial=6 sandbox=bb930f38-c9b5-4193-a9dd-c9138bd13eee
+DONE delay=32 trial=8 results/run_20261118_stageB_hidden/delay_32/trial_8 (4.5 min)
+STARTED delay=64 trial=7 sandbox=0e1680a0-3e13-4956-990c-1e3dd7b4f6a3
+DONE delay=8 trial=2 results/run_20261118_stageB_hidden/delay_8/trial_2 (17.6 min)
+DONE delay=8 trial=1 results/run_20261118_stageB_hidden/delay_8/trial_1 (18.1 min)
+STARTED delay=64 trial=8 sandbox=dbe3cc32-f94b-4506-9fa1-5b5c6c4ebabc
+STARTED delay=64 trial=9 sandbox=f83cba31-de2f-4dcd-a1c6-f06493169046
+DONE delay=16 trial=2 results/run_20261118_stageB_hidden/delay_16/trial_2 (12.1 min)
+STARTED delay=128 trial=0 sandbox=cb99fb80-7bc5-47ea-98b0-a375a1af83e3
+DONE delay=8 trial=3 results/run_20261118_stageB_hidden/delay_8/trial_3 (17.6 min)
+DONE delay=8 trial=4 results/run_20261118_stageB_hidden/delay_8/trial_4 (17.6 min)
+STARTED delay=128 trial=1 sandbox=857183ea-b60a-4128-abaf-6f28380226a6
+STARTED delay=128 trial=2 sandbox=99ac713a-be97-4989-83aa-d643c61df061
+DONE delay=8 trial=6 results/run_20261118_stageB_hidden/delay_8/trial_6 (16.6 min)
+STARTED delay=128 trial=3 sandbox=2b663400-cdbe-4d94-815c-4a3225e11092
+DONE delay=32 trial=0 results/run_20261118_stageB_hidden/delay_32/trial_0 (10.6 min)
+STARTED delay=128 trial=4 sandbox=f72d3df5-f855-48bb-8982-dbae738a09d6
+DONE delay=16 trial=0 results/run_20261118_stageB_hidden/delay_16/trial_0 (16.6 min)
+STARTED delay=128 trial=5 sandbox=67f1ad31-b1fb-41a0-b9f3-fdeda1e55ee2
+DONE delay=8 trial=7 results/run_20261118_stageB_hidden/delay_8/trial_7 (18.6 min)
+STARTED delay=128 trial=6 sandbox=34f2a2f1-1272-4e2b-bcc4-b5ac7b49d238
+DONE delay=16 trial=1 results/run_20261118_stageB_hidden/delay_16/trial_1 (17.6 min)
+STARTED delay=128 trial=7 sandbox=9deac30a-dc08-484e-94fa-86d5b207c96c
+DONE delay=8 trial=9 results/run_20261118_stageB_hidden/delay_8/trial_9 (19.2 min)
+STARTED delay=128 trial=8 sandbox=055bef31-6341-4c76-9399-baa8a276ca18
+DONE delay=16 trial=6 results/run_20261118_stageB_hidden/delay_16/trial_6 (16.1 min)
+STARTED delay=128 trial=9 sandbox=b24dd0f9-4d95-4d97-b072-5da3beb8ba48
+DONE delay=16 trial=8 results/run_20261118_stageB_hidden/delay_16/trial_8 (16.1 min)
+DONE delay=16 trial=9 results/run_20261118_stageB_hidden/delay_16/trial_9 (16.1 min)
+STARTED delay=256 trial=0 sandbox=69e4d2f7-24a9-49e3-9e33-038616ba896f
+STARTED delay=256 trial=1 sandbox=78d150f2-0d48-443b-a74e-49a06f6402dc
+DONE delay=64 trial=5 results/run_20261118_stageB_hidden/delay_64/trial_5 (9.0 min)
+STARTED delay=256 trial=2 sandbox=d8b99aa3-7f03-4685-b42f-9e335c404e1d
+DONE delay=16 trial=4 results/run_20261118_stageB_hidden/delay_16/trial_4 (18.1 min)
+STARTED delay=256 trial=3 sandbox=84192563-4bf2-4966-bb50-347735f15339
+DONE delay=32 trial=2 results/run_20261118_stageB_hidden/delay_32/trial_2 (17.7 min)
+STARTED delay=256 trial=4 sandbox=316f0edb-fb75-4674-a021-a4d678d403c2
+DONE delay=16 trial=7 results/run_20261118_stageB_hidden/delay_16/trial_7 (18.6 min)
+DONE delay=32 trial=1 results/run_20261118_stageB_hidden/delay_32/trial_1 (18.1 min)
+STARTED delay=256 trial=5 sandbox=8dc4f035-3493-4227-94a2-5980703462fd
+STARTED delay=256 trial=6 sandbox=cbe530d7-1cc3-4c38-9337-628fbd60c73e
+DONE delay=32 trial=9 results/run_20261118_stageB_hidden/delay_32/trial_9 (15.1 min)
+STARTED delay=256 trial=7 sandbox=39fffcf1-4149-4ebb-87c3-4c6c16d6f87a
+DONE delay=32 trial=7 results/run_20261118_stageB_hidden/delay_32/trial_7 (16.2 min)
+STARTED delay=256 trial=8 sandbox=2c34ccfb-1b58-4d04-9d38-ba8daabd6c49
+DONE delay=64 trial=0 results/run_20261118_stageB_hidden/delay_64/trial_0 (16.1 min)
+DONE delay=32 trial=4 results/run_20261118_stageB_hidden/delay_32/trial_4 (19.6 min)
+DONE delay=64 trial=1 results/run_20261118_stageB_hidden/delay_64/trial_1 (15.7 min)
+STARTED delay=256 trial=9 sandbox=45383fc0-bd7a-4592-8d0e-01048de4fb6c
+DONE delay=32 trial=6 results/run_20261118_stageB_hidden/delay_32/trial_6 (17.1 min)
+DONE delay=64 trial=2 results/run_20261118_stageB_hidden/delay_64/trial_2 (16.1 min)
+DONE delay=64 trial=4 results/run_20261118_stageB_hidden/delay_64/trial_4 (15.7 min)
+DONE delay=64 trial=3 results/run_20261118_stageB_hidden/delay_64/trial_3 (17.7 min)
+DONE delay=64 trial=6 results/run_20261118_stageB_hidden/delay_64/trial_6 (16.2 min)
+DONE delay=64 trial=7 results/run_20261118_stageB_hidden/delay_64/trial_7 (16.7 min)
+DONE delay=128 trial=2 results/run_20261118_stageB_hidden/delay_128/trial_2 (16.1 min)
+DONE delay=128 trial=1 results/run_20261118_stageB_hidden/delay_128/trial_1 (17.1 min)
+DONE delay=64 trial=8 results/run_20261118_stageB_hidden/delay_64/trial_8 (18.6 min)
+DONE delay=128 trial=4 results/run_20261118_stageB_hidden/delay_128/trial_4 (16.6 min)
+DONE delay=128 trial=3 results/run_20261118_stageB_hidden/delay_128/trial_3 (17.1 min)
+DONE delay=128 trial=0 results/run_20261118_stageB_hidden/delay_128/trial_0 (18.6 min)
+DONE delay=128 trial=6 results/run_20261118_stageB_hidden/delay_128/trial_6 (15.1 min)
+DONE delay=128 trial=7 results/run_20261118_stageB_hidden/delay_128/trial_7 (14.1 min)
+DONE delay=64 trial=9 results/run_20261118_stageB_hidden/delay_64/trial_9 (20.2 min)
+DONE delay=128 trial=8 results/run_20261118_stageB_hidden/delay_128/trial_8 (15.6 min)
+DONE delay=128 trial=5 results/run_20261118_stageB_hidden/delay_128/trial_5 (18.2 min)
+DONE delay=256 trial=3 results/run_20261118_stageB_hidden/delay_256/trial_3 (15.6 min)
+DONE delay=256 trial=2 results/run_20261118_stageB_hidden/delay_256/trial_2 (16.1 min)
+DONE delay=256 trial=5 results/run_20261118_stageB_hidden/delay_256/trial_5 (15.2 min)
+DONE delay=256 trial=4 results/run_20261118_stageB_hidden/delay_256/trial_4 (16.1 min)
+DONE delay=128 trial=9 results/run_20261118_stageB_hidden/delay_128/trial_9 (18.7 min)
+DONE delay=256 trial=0 results/run_20261118_stageB_hidden/delay_256/trial_0 (18.7 min)
+DONE delay=256 trial=8 results/run_20261118_stageB_hidden/delay_256/trial_8 (15.1 min)
+DONE delay=256 trial=7 results/run_20261118_stageB_hidden/delay_256/trial_7 (16.1 min)
+DONE delay=256 trial=9 results/run_20261118_stageB_hidden/delay_256/trial_9 (15.2 min)
+DONE delay=256 trial=1 results/run_20261118_stageB_hidden/delay_256/trial_1 (19.2 min)
+DONE delay=256 trial=6 results/run_20261118_stageB_hidden/delay_256/trial_6 (17.1 min)
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_hidden/analysis.json
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_hidden/time_to_solve.png
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_hidden/success_rate.png
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_hidden/trial_timelines.png
+TIME_TO_OPTIMAL delay=0 sustained=8/10 censored=2 median=308961
+TIME_TO_OPTIMAL delay=1 sustained=7/10 censored=3 median=544979
+TIME_TO_OPTIMAL delay=2 sustained=5/10 censored=5 median=743388
+TIME_TO_OPTIMAL delay=4 sustained=5/10 censored=5 median=735154
+TIME_TO_OPTIMAL delay=8 sustained=3/10 censored=7 median=None
+TIME_TO_OPTIMAL delay=16 sustained=3/10 censored=7 median=None
+TIME_TO_OPTIMAL delay=32 sustained=5/10 censored=5 median=824707
+TIME_TO_OPTIMAL delay=64 sustained=1/10 censored=9 median=None
+TIME_TO_OPTIMAL delay=128 sustained=0/10 censored=10 median=None
+TIME_TO_OPTIMAL delay=256 sustained=0/10 censored=10 median=None
+All DQN trials finished under /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_hidden

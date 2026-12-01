@@ -10,6 +10,16 @@
             "statusMessage": "Running make check..."
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$(git rev-parse --show-toplevel)/.venv/bin/tg\" hook stop",
+            "timeout": 600,
+            "statusMessage": "Running TestGate..."
+          }
+        ]
       }
     ]
   }

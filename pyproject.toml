@@ -11,6 +11,7 @@ dependencies = [
     "numpy>=2.0.0",
     "pillow>=12.3.0",
     "stable-baselines3>=2.7.0",
+    "torch>=2.14.1",
     "wandb>=0.21.0",
 ]
 

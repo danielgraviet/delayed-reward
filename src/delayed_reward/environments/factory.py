@@ -14,7 +14,7 @@ from delayed_reward.environments.delayed_reward import DelayedRewardWrapper
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
 from delayed_reward.environments.layout import NO_RANDOMIZATION, LayoutRandomization, SeedOnceWrapper
 from delayed_reward.environments.nav_actions import NavActionWrapper
-from delayed_reward.environments.observation import DQNObservationWrapper
+from delayed_reward.environments.observation import DQNObservationWrapper, PendingRewardObservationWrapper
 from delayed_reward.environments.pose_encoder import PoseEncoder
 from delayed_reward.environments.registry import (
     DEFAULT_ENV_ID,
@@ -23,6 +23,7 @@ from delayed_reward.environments.registry import (
     KEYDOOR_ENV_ID,
     supports_layout_randomization,
 )
+from delayed_reward.environments.reward_delay import NO_DELAY, DelayedReward, RewardDelay
 from delayed_reward.environments.step_penalty import StepPenaltyWrapper
 from delayed_reward.environments.subgoal_delayed_reward import (
     SubgoalDelayedRewardWrapper,
@@ -78,17 +79,23 @@ def create_empty_dqn_env(
     delay: int = 0,
     render_mode: str | None = None,
     max_steps: int | None = None,
+    observe_pending_reward: bool = False,
 ) -> gym.Env:
-    """Create a Gymnasium MiniGrid env with a flat numeric DQN observation."""
+    """Create a Gymnasium MiniGrid env with a flat numeric DQN observation.
+
+    ``observe_pending_reward`` appends the delayed reward's countdown to the
+    observation (see ``PendingRewardObservationWrapper``).
+    """
     env = _empty_env(env_id=env_id, seed=seed, delay=delay, render_mode=render_mode, max_steps=max_steps)
-    return DQNObservationWrapper(env)
+    env = DQNObservationWrapper(env)
+    return PendingRewardObservationWrapper(env, delay=delay) if observe_pending_reward else env
 
 
 def create_keydoor_dqn_env(
     *,
     env_id: str = KEYDOOR_ENV_ID,
     seed: int = 0,
-    delay: int = 0,
+    reward_delay: RewardDelay = NO_DELAY,
     subgoal_reward: float = 1.0,
     render_mode: str | None = None,
     max_steps: int | None = None,
@@ -98,8 +105,12 @@ def create_keydoor_dqn_env(
 ) -> gym.Env:
     """Create a key-door MiniGrid with a flat numeric DQN observation.
 
-    Only the key-pickup subgoal reward is delayed; reaching the goal always
-    terminates and pays its reward instantly. See ``SubgoalDelayedRewardWrapper``.
+    ``reward_delay`` picks the delayed reward. With ``DelayedReward.KEY`` (the
+    default) only the key-pickup subgoal reward is delayed and reaching the goal
+    pays instantly (see ``SubgoalDelayedRewardWrapper``). With ``DelayedReward.GOAL``
+    the key reward is paid at pickup and the goal reward is held for the delay
+    while the episode continues (see ``DelayedRewardWrapper``); its countdown can
+    be observed (see ``PendingRewardObservationWrapper``).
 
     ``num_distractors`` scatters that many cosmetic, non-interactive colored
     tiles on the agent's side of the room (see ``environments.distractors``)
@@ -133,10 +144,16 @@ def create_keydoor_dqn_env(
     env = KeyDoorActionWrapper(env)
     env = FullyObsWrapper(env)
     env = BinarySuccessRewardWrapper(env)
-    env = SubgoalDelayedRewardWrapper(env, delay=delay, subgoal_reward=subgoal_reward)
+    delays_goal = reward_delay.target is DelayedReward.GOAL
+    env = SubgoalDelayedRewardWrapper(
+        env, delay=0 if delays_goal else reward_delay.steps, subgoal_reward=subgoal_reward
+    )
+    if delays_goal:
+        env = DelayedRewardWrapper(env, delay=reward_delay.steps)
     if step_penalty:
         env = StepPenaltyWrapper(env, penalty=step_penalty)
     env = SeedOnceWrapper(env, seed) if randomize.any else ReseedWrapper(env, seeds=(seed,))
     env = DQNObservationWrapper(env)
-    env = ActionMaskObservationWrapper(env)
-    return env
+    if reward_delay.observe_countdown:
+        env = PendingRewardObservationWrapper(env, delay=reward_delay.steps)
+    return ActionMaskObservationWrapper(env)

@@ -139,10 +139,11 @@ class GreedyEvalCallback(BaseCallback):
     fastest, instead of trusting whatever the raw final-timestep weights do.
 
     With ``spec.optimal_steps`` set, a checkpoint counts as an *optimal solve* when
-    every eval episode reaches the goal (terminates, not truncated) in at most
-    ``optimal_steps`` steps. The callback records the first optimal checkpoint
-    and the first checkpoint closing a run of ``sustain_evals`` consecutive
-    optimal ones (the sustained solve), and with ``stop_on_sustained`` it ends
+    every eval episode reaches the goal in at most ``optimal_steps`` navigation
+    steps, excluding any post-goal reward-delay countdown. The callback records
+    the first optimal checkpoint and the first checkpoint closing a run of
+    ``sustain_evals`` consecutive optimal ones (the sustained solve), and with
+    ``stop_on_sustained`` it ends
     training there. Consecutive checkpoints are separated by training, so on a
     fixed layout they are not repeats of one deterministic rollout.
     """
@@ -180,20 +181,25 @@ class GreedyEvalCallback(BaseCallback):
             observation, _info = self.eval_env.reset()
             total_reward = 0.0
             length = 0
+            goal_step: int | None = None
             reached_goal = False
             for _ in range(self.max_steps):
                 action, _ = self.model.predict(observation, deterministic=True)
-                observation, reward, terminated, truncated, _info = self.eval_env.step(int(action))
+                observation, reward, terminated, truncated, info = self.eval_env.step(int(action))
                 total_reward += float(reward)
                 length += 1
+                if goal_step is None and info.get("goal_reached"):
+                    goal_step = length
                 if terminated or truncated:
                     reached_goal = bool(terminated)
+                    if reached_goal and goal_step is None:
+                        goal_step = length
                     break
             returns.append(total_reward)
             lengths.append(length)
             goals += reached_goal
             if self.optimal_steps is not None:
-                all_optimal = all_optimal and reached_goal and length <= self.optimal_steps
+                all_optimal = all_optimal and reached_goal and goal_step is not None and goal_step <= self.optimal_steps
         return float(np.mean(returns)), float(np.mean(lengths)), goals / self.n_eval_episodes, all_optimal
 
     def _on_step(self) -> bool:

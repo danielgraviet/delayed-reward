@@ -1,0 +1,103 @@
+{
+  "0": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 651592,
+        "sustained_optimal_timestep": 793907,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "1": {
+        "first_optimal_timestep": 389570,
+        "sustained_optimal_timestep": 500602,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "2": {
+        "first_optimal_timestep": 302519,
+        "sustained_optimal_timestep": 306485,
+        "censored": false,
+        "censor_timestep": null
+      }
+    },
+    "n_trials": 3,
+    "n_sustained": 3,
+    "n_censored": 0,
+    "n_first_optimal": 3,
+    "median_sustained_timestep": 500602,
+    "sustained_timesteps_solved": [
+      306485,
+      500602,
+      793907
+    ],
+    "first_optimal_timesteps": [
+      302519,
+      389570,
+      651592
+    ]
+  },
+  "16": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": 168056,
+        "sustained_optimal_timestep": 596337,
+        "censored": false,
+        "censor_timestep": null
+      }
+    },
+    "n_trials": 3,
+    "n_sustained": 1,
+    "n_censored": 2,
+    "n_first_optimal": 1,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [
+      596337
+    ],
+    "first_optimal_timesteps": [
+      168056
+    ]
+  },
+  "128": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 366589,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 3,
+    "n_sustained": 0,
+    "n_censored": 3,
+    "n_first_optimal": 1,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [],
+    "first_optimal_timesteps": [
+      366589
+    ]
+  }
+}

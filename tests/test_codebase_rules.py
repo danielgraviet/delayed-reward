@@ -40,7 +40,7 @@ def test_markdown_only_in_allowed_places() -> None:
         check=True,
         capture_output=True,
         text=True,
-    ).stdout.split()
+    ).stdout.splitlines()
     stray = [
         name for name in listed if name not in ALLOWED_MARKDOWN and Path(name).parts[0] not in ALLOWED_MARKDOWN_DIRS
     ]

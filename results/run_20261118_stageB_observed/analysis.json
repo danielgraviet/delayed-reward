@@ -1,0 +1,205 @@
+{
+  "sustain_evals": 3,
+  "delays": [
+    {
+      "delay": 0,
+      "n_trials": 10,
+      "n_solved": 5,
+      "median_time_to_solve": 281527,
+      "solve_times": [
+        161655,
+        null,
+        236062,
+        268416,
+        242387,
+        null,
+        null,
+        null,
+        null,
+        281527
+      ],
+      "final_success_rate": 0.5,
+      "mean_stability": 0.7028571428571428
+    },
+    {
+      "delay": 1,
+      "n_trials": 10,
+      "n_solved": 6,
+      "median_time_to_solve": 542731,
+      "solve_times": [
+        null,
+        null,
+        263859,
+        505975,
+        205306,
+        860626,
+        null,
+        null,
+        512465,
+        542731
+      ],
+      "final_success_rate": 0.6,
+      "mean_stability": 0.49014018926809627
+    },
+    {
+      "delay": 2,
+      "n_trials": 10,
+      "n_solved": 2,
+      "median_time_to_solve": null,
+      "solve_times": [
+        null,
+        null,
+        null,
+        639110,
+        null,
+        274141,
+        null,
+        null,
+        null,
+        null
+      ],
+      "final_success_rate": 0.2,
+      "mean_stability": 0.17974340866290017
+    },
+    {
+      "delay": 4,
+      "n_trials": 10,
+      "n_solved": 7,
+      "median_time_to_solve": 381841,
+      "solve_times": [
+        249912,
+        null,
+        287512,
+        251813,
+        306027,
+        391282,
+        null,
+        381841,
+        442580,
+        null
+      ],
+      "final_success_rate": 0.7,
+      "mean_stability": 0.4105128690857068
+    },
+    {
+      "delay": 8,
+      "n_trials": 10,
+      "n_solved": 5,
+      "median_time_to_solve": 566081,
+      "solve_times": [
+        361496,
+        null,
+        null,
+        327536,
+        323724,
+        566081,
+        null,
+        null,
+        397298,
+        null
+      ],
+      "final_success_rate": 0.5,
+      "mean_stability": 0.25751841048553153
+    },
+    {
+      "delay": 16,
+      "n_trials": 10,
+      "n_solved": 6,
+      "median_time_to_solve": 433038,
+      "solve_times": [
+        200995,
+        null,
+        354652,
+        null,
+        529068,
+        433038,
+        null,
+        386043,
+        362294,
+        null
+      ],
+      "final_success_rate": 0.6,
+      "mean_stability": 0.2773607897530311
+    },
+    {
+      "delay": 32,
+      "n_trials": 10,
+      "n_solved": 6,
+      "median_time_to_solve": 435505,
+      "solve_times": [
+        298196,
+        null,
+        null,
+        498367,
+        244327,
+        354148,
+        null,
+        null,
+        116825,
+        435505
+      ],
+      "final_success_rate": 0.6,
+      "mean_stability": 0.42529384082091776
+    },
+    {
+      "delay": 64,
+      "n_trials": 10,
+      "n_solved": 7,
+      "median_time_to_solve": 320276,
+      "solve_times": [
+        473571,
+        null,
+        null,
+        305846,
+        320276,
+        233040,
+        723587,
+        308397,
+        297840,
+        null
+      ],
+      "final_success_rate": 0.7,
+      "mean_stability": 0.33638309517986703
+    },
+    {
+      "delay": 128,
+      "n_trials": 10,
+      "n_solved": 5,
+      "median_time_to_solve": 836607,
+      "solve_times": [
+        null,
+        null,
+        471724,
+        219781,
+        728446,
+        null,
+        null,
+        645756,
+        836607,
+        null
+      ],
+      "final_success_rate": 0.5,
+      "mean_stability": 0.28641729393049276
+    },
+    {
+      "delay": 256,
+      "n_trials": 10,
+      "n_solved": 2,
+      "median_time_to_solve": null,
+      "solve_times": [
+        null,
+        null,
+        null,
+        null,
+        766112,
+        792327,
+        null,
+        null,
+        null,
+        null
+      ],
+      "final_success_rate": 0.2,
+      "mean_stability": 0.2786885038253027
+    }
+  ]
+}

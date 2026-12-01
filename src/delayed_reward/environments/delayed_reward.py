@@ -29,6 +29,11 @@ class DelayedRewardWrapper[ObsType, ActType](gym.Wrapper[ObsType, ActType, ObsTy
         self._pending_reward: float | None = None
         self._steps_remaining: int | None = None
 
+    @property
+    def steps_until_reward(self) -> int | None:
+        """Steps left before the held goal reward is paid; None when no reward is pending."""
+        return self._steps_remaining
+
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[ObsType, dict[str, Any]]:

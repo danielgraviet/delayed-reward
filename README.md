@@ -66,4 +66,4 @@ uv run --group cloud delayed-reward-daytona \
 ```
 
 See [docs/DAYTONA_RUNBOOK.md](docs/DAYTONA_RUNBOOK.md) for setup, resume,
-cleanup, and the current status/next steps.
+cleanup, and troubleshooting.

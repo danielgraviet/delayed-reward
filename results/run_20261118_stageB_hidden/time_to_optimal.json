@@ -1,0 +1,817 @@
+{
+  "0": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 651592,
+        "sustained_optimal_timestep": 793907,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "1": {
+        "first_optimal_timestep": 389570,
+        "sustained_optimal_timestep": 500602,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "2": {
+        "first_optimal_timestep": 302519,
+        "sustained_optimal_timestep": 306485,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "3": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "4": {
+        "first_optimal_timestep": 200549,
+        "sustained_optimal_timestep": 229329,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "5": {
+        "first_optimal_timestep": 276254,
+        "sustained_optimal_timestep": 308961,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": 226251,
+        "sustained_optimal_timestep": 268118,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "8": {
+        "first_optimal_timestep": 340749,
+        "sustained_optimal_timestep": 359567,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "9": {
+        "first_optimal_timestep": 192152,
+        "sustained_optimal_timestep": 278951,
+        "censored": false,
+        "censor_timestep": null
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 8,
+    "n_censored": 2,
+    "n_first_optimal": 8,
+    "median_sustained_timestep": 308961,
+    "sustained_timesteps_solved": [
+      229329,
+      268118,
+      278951,
+      306485,
+      308961,
+      359567,
+      500602,
+      793907
+    ],
+    "first_optimal_timesteps": [
+      192152,
+      200549,
+      226251,
+      276254,
+      302519,
+      340749,
+      389570,
+      651592
+    ]
+  },
+  "1": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": 374937,
+        "sustained_optimal_timestep": 475773,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "2": {
+        "first_optimal_timestep": 187763,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": 293493,
+        "sustained_optimal_timestep": 323008,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "4": {
+        "first_optimal_timestep": 686392,
+        "sustained_optimal_timestep": 770337,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "5": {
+        "first_optimal_timestep": 199048,
+        "sustained_optimal_timestep": 544979,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": 377513,
+        "sustained_optimal_timestep": 718593,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "7": {
+        "first_optimal_timestep": 134994,
+        "sustained_optimal_timestep": 164275,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "8": {
+        "first_optimal_timestep": 420208,
+        "sustained_optimal_timestep": 499211,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 7,
+    "n_censored": 3,
+    "n_first_optimal": 8,
+    "median_sustained_timestep": 544979,
+    "sustained_timesteps_solved": [
+      164275,
+      323008,
+      475773,
+      499211,
+      544979,
+      718593,
+      770337
+    ],
+    "first_optimal_timesteps": [
+      134994,
+      187763,
+      199048,
+      293493,
+      374937,
+      377513,
+      420208,
+      686392
+    ]
+  },
+  "2": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 155186,
+        "sustained_optimal_timestep": 377225,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "1": {
+        "first_optimal_timestep": 247774,
+        "sustained_optimal_timestep": 278952,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": 645430,
+        "sustained_optimal_timestep": 743388,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "4": {
+        "first_optimal_timestep": 597779,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": 186724,
+        "sustained_optimal_timestep": 345669,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": 539418,
+        "sustained_optimal_timestep": 639926,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 5,
+    "n_censored": 5,
+    "n_first_optimal": 6,
+    "median_sustained_timestep": 743388,
+    "sustained_timesteps_solved": [
+      278952,
+      345669,
+      377225,
+      639926,
+      743388
+    ],
+    "first_optimal_timesteps": [
+      155186,
+      186724,
+      247774,
+      539418,
+      597779,
+      645430
+    ]
+  },
+  "4": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 148633,
+        "sustained_optimal_timestep": 735154,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "4": {
+        "first_optimal_timestep": 355004,
+        "sustained_optimal_timestep": 731103,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "5": {
+        "first_optimal_timestep": 207089,
+        "sustained_optimal_timestep": 257777,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": 238111,
+        "sustained_optimal_timestep": 314022,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "8": {
+        "first_optimal_timestep": 426785,
+        "sustained_optimal_timestep": 432358,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 5,
+    "n_censored": 5,
+    "n_first_optimal": 5,
+    "median_sustained_timestep": 735154,
+    "sustained_timesteps_solved": [
+      257777,
+      314022,
+      432358,
+      731103,
+      735154
+    ],
+    "first_optimal_timesteps": [
+      148633,
+      207089,
+      238111,
+      355004,
+      426785
+    ]
+  },
+  "8": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 377786,
+        "sustained_optimal_timestep": 882523,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": 304978,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "4": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": 233928,
+        "sustained_optimal_timestep": 344612,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": 227052,
+        "sustained_optimal_timestep": 250083,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 3,
+    "n_censored": 7,
+    "n_first_optimal": 4,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [
+      250083,
+      344612,
+      882523
+    ],
+    "first_optimal_timesteps": [
+      227052,
+      233928,
+      304978,
+      377786
+    ]
+  },
+  "16": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": 168056,
+        "sustained_optimal_timestep": 596337,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "3": {
+        "first_optimal_timestep": 309091,
+        "sustained_optimal_timestep": 329669,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "4": {
+        "first_optimal_timestep": 357429,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": 194163,
+        "sustained_optimal_timestep": 220412,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": 498140,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 3,
+    "n_censored": 7,
+    "n_first_optimal": 5,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [
+      220412,
+      329669,
+      596337
+    ],
+    "first_optimal_timesteps": [
+      168056,
+      194163,
+      309091,
+      357429,
+      498140
+    ]
+  },
+  "32": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 393213,
+        "sustained_optimal_timestep": 539851,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "1": {
+        "first_optimal_timestep": 737623,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": 861835,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": 412140,
+        "sustained_optimal_timestep": 477039,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "4": {
+        "first_optimal_timestep": 913528,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": 222475,
+        "sustained_optimal_timestep": 268030,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": 210567,
+        "sustained_optimal_timestep": 249624,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "9": {
+        "first_optimal_timestep": 814566,
+        "sustained_optimal_timestep": 824707,
+        "censored": false,
+        "censor_timestep": null
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 5,
+    "n_censored": 5,
+    "n_first_optimal": 8,
+    "median_sustained_timestep": 824707,
+    "sustained_timesteps_solved": [
+      249624,
+      268030,
+      477039,
+      539851,
+      824707
+    ],
+    "first_optimal_timesteps": [
+      210567,
+      222475,
+      393213,
+      412140,
+      737623,
+      814566,
+      861835,
+      913528
+    ]
+  },
+  "64": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": 400266,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": 678213,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "4": {
+        "first_optimal_timestep": 623604,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": 420781,
+        "sustained_optimal_timestep": 547437,
+        "censored": false,
+        "censor_timestep": null
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": 370097,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 1,
+    "n_censored": 9,
+    "n_first_optimal": 5,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [
+      547437
+    ],
+    "first_optimal_timesteps": [
+      370097,
+      400266,
+      420781,
+      623604,
+      678213
+    ]
+  },
+  "128": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": 366589,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "4": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": 157996,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 0,
+    "n_censored": 10,
+    "n_first_optimal": 2,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [],
+    "first_optimal_timesteps": [
+      157996,
+      366589
+    ]
+  },
+  "256": {
+    "trials": {
+      "0": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "1": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "2": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "3": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "4": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "5": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "6": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "7": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "8": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      },
+      "9": {
+        "first_optimal_timestep": null,
+        "sustained_optimal_timestep": null,
+        "censored": true,
+        "censor_timestep": 1000000
+      }
+    },
+    "n_trials": 10,
+    "n_sustained": 0,
+    "n_censored": 10,
+    "n_first_optimal": 0,
+    "median_sustained_timestep": null,
+    "sustained_timesteps_solved": [],
+    "first_optimal_timesteps": []
+  }
+}

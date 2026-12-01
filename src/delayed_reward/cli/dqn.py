@@ -18,6 +18,7 @@ from delayed_reward.config import (
 )
 from delayed_reward.environments.layout import LayoutRandomization
 from delayed_reward.environments.registry import DEFAULT_ENV_ID, KEYDOOR_ENV_ID
+from delayed_reward.environments.reward_delay import DelayedReward
 from delayed_reward.experiments.dqn import train_trial
 from delayed_reward.results.saver import create_delay_dir, create_run_dir, create_trial_dir
 
@@ -65,6 +66,18 @@ def add_dqn_args(parser: argparse.ArgumentParser) -> None:
             "Others stay at the env's fixed positions. Needs a RectangularDoorKeyEnv env id, "
             "e.g. MiniGrid-DoorKey-Hallway-20x6-v0 (--env-kind keydoor only)."
         ),
+    )
+    parser.add_argument(
+        "--delayed-reward",
+        type=DelayedReward,
+        choices=list(DelayedReward),
+        default=None,
+        help="Which reward --delay holds back: key (key-door default) or goal (the only choice on empty)",
+    )
+    parser.add_argument(
+        "--observe-pending-reward",
+        action="store_true",
+        help="Append the delayed goal reward's countdown to the observation (needs the goal reward delayed)",
     )
     parser.add_argument("--max-steps", type=int, default=None, help="Episode truncation horizon")
     parser.add_argument("--timesteps", type=int, default=500_000, help="Training timestep cap")
@@ -153,6 +166,8 @@ def dqn_config_from_args(args: argparse.Namespace) -> DQNTrialConfig:
                 subgoal_reward=args.subgoal_reward,
                 step_penalty=args.step_penalty,
                 randomize=LayoutRandomization.from_names(args.randomize),
+                delayed_reward=args.delayed_reward,
+                observe_pending_reward=args.observe_pending_reward,
             ),
             total_timesteps=args.timesteps,
             schedule_timesteps=args.schedule_timesteps or 0,

@@ -1,0 +1,28 @@
+RUN_DIR /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageA_no_hint
+ENV MiniGrid-DoorKey-Hallway-20x6-v0 DELAYS [0] TRIALS 10 SANDBOXES 10x2vCPU PENDING 10 SKIPPED 0
+Snapshot delayed-reward-cpu-2c4g-f657627219 already exists (state=snapshotstate.active)
+STARTED delay=0 trial=4 sandbox=b62b36f5-86ef-41f6-a438-e717294d4ac9
+STARTED delay=0 trial=3 sandbox=289029cf-9337-48cb-b365-83e760d15d46
+STARTED delay=0 trial=6 sandbox=239e3441-f1a0-4f72-9cb4-05aabaf1db4d
+STARTED delay=0 trial=1 sandbox=b67b3a2b-5f5d-4cb1-ad23-89340787e783
+STARTED delay=0 trial=2 sandbox=96aeffd0-c10c-45f4-bdc3-f59badce58a5
+STARTED delay=0 trial=8 sandbox=29ee391c-2dbf-4e80-8165-dc4ac5f072a0
+STARTED delay=0 trial=5 sandbox=8c547c4c-cef5-45f3-9fc7-58c62e5257e3
+STARTED delay=0 trial=9 sandbox=49736e18-0cb5-47b1-86c1-0eae9080b05f
+STARTED delay=0 trial=7 sandbox=e52ce781-ec86-40bb-af30-25165a7e76eb
+STARTED delay=0 trial=0 sandbox=9be54dd8-a8c7-4bd7-8ac2-02ea87730df5
+DONE delay=0 trial=7 results/run_20261118_stageA_no_hint/delay_0/trial_7 (15.7 min)
+DONE delay=0 trial=0 results/run_20261118_stageA_no_hint/delay_0/trial_0 (15.7 min)
+DONE delay=0 trial=3 results/run_20261118_stageA_no_hint/delay_0/trial_3 (16.6 min)
+DONE delay=0 trial=6 results/run_20261118_stageA_no_hint/delay_0/trial_6 (16.6 min)
+DONE delay=0 trial=1 results/run_20261118_stageA_no_hint/delay_0/trial_1 (17.1 min)
+DONE delay=0 trial=5 results/run_20261118_stageA_no_hint/delay_0/trial_5 (17.1 min)
+DONE delay=0 trial=4 results/run_20261118_stageA_no_hint/delay_0/trial_4 (17.1 min)
+DONE delay=0 trial=9 results/run_20261118_stageA_no_hint/delay_0/trial_9 (20.1 min)
+DONE delay=0 trial=8 results/run_20261118_stageA_no_hint/delay_0/trial_8 (20.6 min)
+DONE delay=0 trial=2 results/run_20261118_stageA_no_hint/delay_0/trial_2 (20.6 min)
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageA_no_hint/analysis.json
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageA_no_hint/time_to_solve.png
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageA_no_hint/success_rate.png
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageA_no_hint/trial_timelines.png
+All DQN trials finished under /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageA_no_hint

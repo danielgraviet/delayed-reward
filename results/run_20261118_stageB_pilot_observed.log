@@ -1,0 +1,29 @@
+RUN_DIR /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_pilot_observed
+ENV MiniGrid-DoorKey-Hallway-20x6-v0 DELAYS [0, 16, 128] TRIALS 3 SANDBOXES 9x2vCPU PENDING 9 SKIPPED 0
+Snapshot delayed-reward-cpu-2c4g-f657627219 already exists (state=snapshotstate.active)
+STARTED delay=16 trial=0 sandbox=eb4c9015-5e30-439c-9fc6-248b8eedfa97
+STARTED delay=16 trial=2 sandbox=e3af0046-d26d-4eda-8320-14a281db95df
+STARTED delay=16 trial=1 sandbox=ec1be317-74d4-484d-9aaa-b7f26161dffc
+STARTED delay=128 trial=1 sandbox=2622759c-d1dd-4274-9cf8-6763c9517d84
+STARTED delay=128 trial=0 sandbox=5248a7f6-593b-438d-9ecc-8e36031bcf39
+STARTED delay=0 trial=1 sandbox=f4af82ef-4643-4a51-9771-525e6ff2abbb
+STARTED delay=128 trial=2 sandbox=5fdd1725-dc73-4b9f-8b51-f03965fb131c
+STARTED delay=0 trial=0 sandbox=49048c6b-d8ab-4271-a415-5310e61daa3f
+STARTED delay=0 trial=2 sandbox=028061d5-d5e7-4f2e-b76e-352cc339f309
+DONE delay=16 trial=0 results/run_20261118_stageB_pilot_observed/delay_16/trial_0 (3.0 min)
+DONE delay=0 trial=0 results/run_20261118_stageB_pilot_observed/delay_0/trial_0 (3.0 min)
+DONE delay=0 trial=2 results/run_20261118_stageB_pilot_observed/delay_0/trial_2 (3.6 min)
+DONE delay=16 trial=2 results/run_20261118_stageB_pilot_observed/delay_16/trial_2 (5.5 min)
+DONE delay=128 trial=2 results/run_20261118_stageB_pilot_observed/delay_128/trial_2 (7.5 min)
+DONE delay=128 trial=1 results/run_20261118_stageB_pilot_observed/delay_128/trial_1 (15.6 min)
+DONE delay=16 trial=1 results/run_20261118_stageB_pilot_observed/delay_16/trial_1 (15.6 min)
+DONE delay=0 trial=1 results/run_20261118_stageB_pilot_observed/delay_0/trial_1 (17.6 min)
+DONE delay=128 trial=0 results/run_20261118_stageB_pilot_observed/delay_128/trial_0 (18.1 min)
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_pilot_observed/analysis.json
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_pilot_observed/time_to_solve.png
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_pilot_observed/success_rate.png
+PLOT /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_pilot_observed/trial_timelines.png
+TIME_TO_OPTIMAL delay=0 sustained=2/3 censored=1 median=236062
+TIME_TO_OPTIMAL delay=16 sustained=2/3 censored=1 median=354652
+TIME_TO_OPTIMAL delay=128 sustained=1/3 censored=2 median=None
+All DQN trials finished under /Users/danielgraviet/Desktop/projects/delayed-reward/results/run_20261118_stageB_pilot_observed

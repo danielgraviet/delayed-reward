@@ -36,3 +36,31 @@ class DQNObservationWrapper(gym.ObservationWrapper):
         pose[1] = y / max(1, self._height - 1)
         pose[2 + direction] = 1.0
         return np.concatenate((grid, pose))
+
+
+class PendingRewardObservationWrapper(gym.ObservationWrapper):
+    """Append whether a delayed goal reward is pending and the share of its countdown left.
+
+    Without these two values the delayed reward is not a function of the
+    observation: the agent cannot tell a step that will be paid from an
+    identical-looking one that will not. With them, delay is a pure
+    credit-assignment problem. Needs a ``DelayedRewardWrapper`` inside the stack.
+    """
+
+    def __init__(self, env: gym.Env, *, delay: int) -> None:
+        super().__init__(env)
+        base = env.observation_space
+        if not isinstance(base, spaces.Box):
+            raise TypeError("PendingRewardObservationWrapper needs a flat Box observation")
+        self._delay = delay
+        self.observation_space = spaces.Box(
+            low=np.concatenate([base.low, np.zeros(2, dtype=np.float32)]),
+            high=np.concatenate([base.high, np.ones(2, dtype=np.float32)]),
+            dtype=np.float32,
+        )
+
+    def observation(self, observation: np.ndarray) -> np.ndarray:
+        remaining = self.env.get_wrapper_attr("steps_until_reward")
+        pending = 0.0 if remaining is None else 1.0
+        fraction_left = 0.0 if remaining is None else remaining / max(self._delay, 1)
+        return np.concatenate([observation, np.array([pending, fraction_left], dtype=np.float32)])

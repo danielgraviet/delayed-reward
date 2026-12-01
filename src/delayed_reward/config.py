@@ -24,6 +24,7 @@ from delayed_reward.environments.registry import (
     fixed_layout_source,
     supports_layout_randomization,
 )
+from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
 
 
 class EnvKind(StrEnum):
@@ -70,7 +71,10 @@ class EnvSpec:
     """Which environment a trial trains on and how its reward is shaped.
 
     ``env_id`` defaults to the kind's standard env. ``subgoal_reward`` and
-    ``step_penalty`` apply to the key-door kind only.
+    ``step_penalty`` apply to the key-door kind only. ``delayed_reward`` picks the
+    reward that ``delay`` holds back: the key reward (key-door default) or the goal
+    reward (the only choice on the empty env). ``observe_pending_reward`` puts the
+    goal reward's countdown in the observation.
     """
 
     kind: EnvKind = EnvKind.EMPTY
@@ -80,6 +84,8 @@ class EnvSpec:
     subgoal_reward: float = 0.3
     step_penalty: float = 0.0
     randomize: LayoutRandomization = NO_RANDOMIZATION
+    delayed_reward: DelayedReward | None = None
+    observe_pending_reward: bool = False
 
     def __post_init__(self) -> None:
         _coerce(self, "kind", EnvKind)
@@ -93,6 +99,16 @@ class EnvSpec:
         _require(math.isfinite(self.subgoal_reward), f"subgoal_reward must be finite, got {self.subgoal_reward}")
         if self.step_penalty and self.kind is not EnvKind.KEYDOOR:
             raise ValueError("step_penalty requires env kind keydoor")
+        if self.delayed_reward is None:
+            object.__setattr__(self, "delayed_reward", DelayedReward.KEY if self.is_keydoor else DelayedReward.GOAL)
+        else:
+            _coerce(self, "delayed_reward", DelayedReward)
+        if self.delayed_reward is DelayedReward.KEY and not self.is_keydoor:
+            raise ValueError("delayed_reward key requires env kind keydoor (the empty env has no key)")
+        if self.observe_pending_reward and self.delayed_reward is not DelayedReward.GOAL:
+            raise ValueError(
+                "observe_pending_reward needs delayed_reward goal (it observes the goal reward's countdown)"
+            )
         if self.randomize.any and self.kind is not EnvKind.KEYDOOR:
             raise ValueError("layout randomization requires env kind keydoor")
         if self.randomize.any and not supports_layout_randomization(self.env_id):
@@ -104,6 +120,15 @@ class EnvSpec:
     @property
     def is_keydoor(self) -> bool:
         return self.kind is EnvKind.KEYDOOR
+
+    @property
+    def reward_delay(self) -> RewardDelay:
+        """The delay as the env factories take it."""
+        return RewardDelay(
+            steps=self.delay,
+            target=self.delayed_reward or DelayedReward.GOAL,
+            observe_countdown=self.observe_pending_reward,
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -241,6 +266,7 @@ class DQNTrialConfig:
             "env_kind": env.kind.value,
             "action_masking": keydoor,
             "delay": env.delay,
+            "delayed_reward": str(env.delayed_reward),
             "subgoal_reward": env.subgoal_reward if keydoor else None,
             "reward_attribution": self.reward_attribution.value,
             "step_penalty": env.step_penalty if keydoor else None,
@@ -251,6 +277,7 @@ class DQNTrialConfig:
             "total_timesteps": self.total_timesteps,
             "max_steps": env.max_steps,
             "observation": "fully-observed encoded grid plus normalized agent pose",
+            "observe_pending_reward": env.observe_pending_reward,
             "network": list(params.network),
             "learning_rate": params.learning_rate,
             "lr_schedule": params.lr_schedule.value,

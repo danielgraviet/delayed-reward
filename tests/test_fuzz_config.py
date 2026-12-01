@@ -33,6 +33,7 @@ from delayed_reward.environments.registry import (
     KEYDOOR_DISTRACTOR_ENV_ID,
     KEYDOOR_ENV_ID,
 )
+from delayed_reward.environments.reward_delay import DelayedReward
 
 ANY_INT = st.integers(min_value=-5, max_value=3_000_000)
 EDGE_FLOATS = st.sampled_from([math.nan, math.inf, -math.inf, 0.0, -0.0, -1.0, 1.0, 1e-12, 1e300])
@@ -49,6 +50,8 @@ FIELD_VALUES = {
     "env.subgoal_reward": ANY_FLOAT,
     "env.step_penalty": ANY_FLOAT,
     "env.randomize": st.builds(LayoutRandomization, st.booleans(), st.booleans(), st.booleans()),
+    "env.observe_pending_reward": st.booleans(),
+    "env.delayed_reward": st.sampled_from(DelayedReward),
     "params.learning_rate": ANY_FLOAT,
     "params.lr_schedule": st.sampled_from(LRSchedule),
     "params.lr_final": ANY_FLOAT,
