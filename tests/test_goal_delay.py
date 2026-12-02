@@ -141,6 +141,62 @@ def test_hidden_and_observed_match_shape_observations_and_weights_at_delay_zero(
         assert th.equal(hidden_state[key], observed_state[key])
 
 
+@pytest.mark.parametrize("delay", [0, 1, 10, 50])
+def test_step_penalty_freezes_during_goal_delay_countdown(delay: int) -> None:
+    """Total return depends only on steps to goal (14), not on the post-goal delay countdown."""
+    penalty = 0.001
+    env = create_keydoor_dqn_env(
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        seed=0,
+        reward_delay=RewardDelay(steps=delay, target=DelayedReward.GOAL),
+        subgoal_reward=SUBGOAL_REWARD,
+        step_penalty=penalty,
+        max_steps=100,
+    )
+    env.reset()
+    rewards: list[float] = []
+    try:
+        for action in (*PATH_TO_GOAL_6X6, *([LEFT] * (delay + 5))):
+            _obs, reward, terminated, truncated, _info = env.step(action)
+            rewards.append(float(reward))
+            if terminated or truncated:
+                assert terminated
+                break
+    finally:
+        env.close()
+
+    assert len(rewards) == len(PATH_TO_GOAL_6X6) + delay
+    if delay > 0:
+        assert rewards[GOAL_STEP_INDEX] == pytest.approx(-penalty)
+        assert rewards[GOAL_STEP_INDEX + 1 : -1] == [0.0] * (delay - 1)
+        assert rewards[-1] == pytest.approx(1.0)
+    assert sum(rewards) == pytest.approx(1.0 + SUBGOAL_REWARD - len(PATH_TO_GOAL_6X6) * penalty)
+
+
+def test_step_penalty_still_charges_every_step_for_key_delay() -> None:
+    """When DelayedReward.KEY is active, StepPenaltyWrapper runs without DelayedRewardWrapper in the stack."""
+    penalty = 0.001
+    env = create_keydoor_dqn_env(
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        seed=0,
+        reward_delay=RewardDelay(steps=3, target=DelayedReward.KEY),
+        subgoal_reward=SUBGOAL_REWARD,
+        step_penalty=penalty,
+    )
+    env.reset()
+    total_reward = 0.0
+    try:
+        for action in PATH_TO_GOAL_6X6:
+            _obs, reward, terminated, _truncated, _info = env.step(action)
+            total_reward += float(reward)
+            if terminated:
+                break
+    finally:
+        env.close()
+
+    assert total_reward == pytest.approx(1.0 + SUBGOAL_REWARD - len(PATH_TO_GOAL_6X6) * penalty)
+
+
 def test_key_reward_is_the_default_delay_on_keydoor() -> None:
     assert EnvSpec(kind=EnvKind.KEYDOOR).delayed_reward is DelayedReward.KEY
     assert EnvSpec(kind=EnvKind.EMPTY).delayed_reward is DelayedReward.GOAL

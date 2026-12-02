@@ -125,10 +125,10 @@ def create_keydoor_dqn_env(
     ``HALLWAY_KEYDOOR_ENV_ID``) accept it; passing a nonzero value with
     MiniGrid's own built-in ``KEYDOOR_ENV_ID`` raises a ``TypeError``.
 
-    ``step_penalty`` subtracts a fixed cost from every step's reward (applied
-    after the delayed/subgoal reward, so the living cost itself is never
-    delayed and is identical across all ``delay`` settings). See
-    ``StepPenaltyWrapper``.
+    ``step_penalty`` subtracts a fixed cost from every navigation step's reward
+    (applied after the delayed/subgoal reward, and paused during a
+    ``DelayedRewardWrapper`` post-goal countdown so the living cost depends on
+    steps to the goal rather than ``delay``). See ``StepPenaltyWrapper``.
 
     ``randomize`` re-samples the chosen layout elements (agent start, key,
     door) uniformly every episode; the rest stay at the env's fixed positions.

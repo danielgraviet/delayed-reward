@@ -9,19 +9,36 @@ reaching the goal sooner over spinning in place indefinitely.
 
 from __future__ import annotations
 
-from typing import SupportsFloat
+from typing import Any, SupportsFloat
 
 import gymnasium as gym
 
 
-class StepPenaltyWrapper(gym.RewardWrapper):
-    """Subtract a fixed penalty from every step's reward."""
+class StepPenaltyWrapper(gym.Wrapper):
+    """Subtract a fixed penalty from every navigation step's reward.
+
+    When a ``DelayedRewardWrapper`` sits inside the stack and a delayed goal
+    reward is already pending at the start of a step, that step is part of the
+    post-goal waiting countdown and is not charged the penalty.
+    """
 
     def __init__(self, env: gym.Env, *, penalty: float) -> None:
         if penalty < 0.0:
             raise ValueError("penalty must be >= 0 (it is subtracted from reward)")
         super().__init__(env)
         self.penalty = penalty
+        self._has_delayed_goal = self._probe_delayed_goal()
 
-    def reward(self, reward: SupportsFloat) -> float:
-        return float(reward) - self.penalty
+    def _probe_delayed_goal(self) -> bool:
+        try:
+            self.env.get_wrapper_attr("steps_until_reward")
+        except AttributeError:
+            return False
+        return True
+
+    def step(self, action: Any) -> tuple[Any, SupportsFloat, bool, bool, dict[str, Any]]:
+        goal_pending = self._has_delayed_goal and self.env.get_wrapper_attr("steps_until_reward") is not None
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        if not goal_pending:
+            reward = float(reward) - self.penalty
+        return obs, reward, terminated, truncated, info

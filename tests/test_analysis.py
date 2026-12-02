@@ -149,6 +149,17 @@ def test_reward_rule_agrees_with_recorded_goal_rate(tmp_path: Path, env: EnvSpec
         assert _checkpoint_solved(row, settings) == _checkpoint_solved(_without_goal_rate(row), settings)
 
 
+def test_checkpoint_solved_handles_frozen_countdown_step_penalty() -> None:
+    config = {"step_penalty": 0.001, "subgoal_reward": 0.3}
+    solved_row = {"return": str(1.3 - 0.001 * 25), "steps": "281", "goal_rate": "1.0"}
+    unsolved_row = {"return": str(0.3 - 0.001 * 281), "steps": "281", "goal_rate": "0.0"}
+
+    assert _checkpoint_solved(solved_row, config) is True
+    assert _checkpoint_solved(_without_goal_rate(solved_row), config) is True
+    assert _checkpoint_solved(unsolved_row, config) is False
+    assert _checkpoint_solved(_without_goal_rate(unsolved_row), config) is False
+
+
 def test_nine_delay_run_summary_is_pinned() -> None:
     """The committed 9-delay keydoor run: only delay 0 solves for most trials."""
     summaries = summarize(load_trial_evals(NINE_DELAY_RUN))
