@@ -75,6 +75,17 @@ def test_dqn_sweep_runs_resumes_and_refuses_changed_settings(tmp_path: Path) -> 
     assert "learning_curves" in replot.stdout
     assert (run_dir / "learning_curves.png").is_file()
 
+    compared = tmp_path / "compared"
+    compare = _cli("compare", str(run_dir), str(run_dir), "--labels", "A", "B", "--output-dir", str(compared))
+    assert "compare_normalized_delay" in compare.stdout
+    for name in (
+        "compare_solve_rate.png",
+        "compare_normalized_delay.png",
+        "compare_time_to_solve.png",
+        "comparison.json",
+    ):
+        assert (compared / name).is_file(), name
+
 
 def test_sequential_dqn_cli_records_core_hyperparameters(tmp_path: Path) -> None:
     result = _cli(

@@ -1,4 +1,4 @@
-# Ticket 03: Do Not Charge `step_penalty` During the Post-Goal Reward Countdown
+# Ticket 03: Do Not Charge `step_penalty` During the Post-Goal Reward Countdown COMPLETED (COMMIT 8c53762)
 
 ## Research Motivation
 

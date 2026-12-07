@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
@@ -184,3 +185,31 @@ def load_trial_evals(run_dir: Path) -> dict[int, list[TrialEvals]]:
                 )
             )
     return by_delay
+
+
+def wilson_interval(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
+    """95% Wilson score binomial confidence interval for ``k`` successes in ``n`` trials."""
+    if n < 1:
+        raise ValueError(f"n must be >= 1, got {n}")
+    if not 0 <= k <= n:
+        raise ValueError(f"k must be in [0, {n}], got {k}")
+    if not math.isfinite(z) or z <= 0.0:
+        raise ValueError(f"z must be finite and > 0, got {z}")
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = z * math.sqrt((p * (1.0 - p) + z2 / (4.0 * n)) / n) / denom
+    low = 0.0 if k == 0 else max(0.0, center - half)
+    high = 1.0 if k == n else min(1.0, center + half)
+    return (low, high)
+
+
+def load_run_gamma(run_dir: Path) -> float | None:
+    """Return the discount factor ``gamma`` from the first available ``summary.json`` under ``run_dir``."""
+    for summary_path in sorted(run_dir.glob("delay_*/trial_*/summary.json")):
+        config = json.loads(summary_path.read_text()).get("config", {})
+        gamma = config.get("gamma")
+        if isinstance(gamma, int | float) and not isinstance(gamma, bool):
+            return float(gamma)
+    return None

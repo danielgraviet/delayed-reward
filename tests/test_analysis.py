@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import shutil
 from pathlib import Path
 
@@ -18,13 +19,16 @@ from delayed_reward.results.analysis import (
     TrialEvals,
     _checkpoint_solved,
     censored_median,
+    load_run_gamma,
     load_trial_evals,
     solved_at,
     stability,
     success_rate,
     summarize,
     time_to_solve,
+    wilson_interval,
 )
+from delayed_reward.results.comparison_charts import plot_comparison
 from delayed_reward.results.learning_charts import plot_run_overview, short_count
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -200,3 +204,58 @@ def test_overview_writes_analysis_and_three_charts(tmp_path: Path) -> None:
 )
 def test_timestep_labels_are_short(value: int, label: str) -> None:
     assert short_count(value) == label
+
+
+def test_wilson_interval_known_bounds() -> None:
+    low0, high0 = wilson_interval(0, 10)
+    assert low0 == 0.0
+    assert 0.25 < high0 < 0.35
+
+    low5, high5 = wilson_interval(5, 10)
+    assert low5 == pytest.approx(1.0 - high5)
+    assert 0.2 < low5 < 0.3
+
+    low10, high10 = wilson_interval(10, 10)
+    assert high10 == 1.0
+    assert 0.65 < low10 < 0.75
+
+    with pytest.raises(ValueError):
+        wilson_interval(0, 0)
+    with pytest.raises(ValueError):
+        wilson_interval(11, 10)
+
+
+def test_load_run_gamma_and_plot_comparison(tmp_path: Path) -> None:
+    run_a = tmp_path / "run_a"
+    run_b = tmp_path / "run_b"
+    for source in NINE_DELAY_RUN.glob("delay_*/trial_*"):
+        if source.parent.name not in ("delay_0", "delay_100"):
+            continue
+        for run_root, gamma in ((run_a, 0.99), (run_b, 0.995)):
+            target = run_root / source.parent.name / source.name
+            target.mkdir(parents=True)
+            for name in ("eval_metrics.csv", "metrics.csv"):
+                shutil.copy(source / name, target / name)
+            summary = json.loads((source / "summary.json").read_text())
+            summary["config"]["gamma"] = gamma
+            (target / "summary.json").write_text(json.dumps(summary))
+
+    assert load_run_gamma(run_a) == pytest.approx(0.99)
+    assert load_run_gamma(run_b) == pytest.approx(0.995)
+    assert load_run_gamma(tmp_path / "missing") is None
+
+    out_dir = tmp_path / "compared"
+    written = plot_comparison([run_a, run_b], labels=["g=0.99", "g=0.995"], output_dir=out_dir)
+    assert [path.name for path in written] == [
+        "compare_solve_rate.png",
+        "compare_normalized_delay.png",
+        "compare_time_to_solve.png",
+        "comparison.json",
+    ]
+    assert all(path.stat().st_size > 0 for path in written)
+    payload = json.loads((out_dir / "comparison.json").read_text())
+    assert [entry["label"] for entry in payload["runs"]] == ["g=0.99", "g=0.995"]
+    delay100_a = next(row for row in payload["runs"][0]["delays"] if row["delay"] == 100)
+    assert delay100_a["normalized_delay"] == pytest.approx(1.0)
+    assert delay100_a["n_trials"] == 10
+    assert 0.0 <= delay100_a["wilson_low"] < delay100_a["wilson_high"] <= 1.0
