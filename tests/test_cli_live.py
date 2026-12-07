@@ -97,6 +97,8 @@ def test_sequential_dqn_cli_records_core_hyperparameters(tmp_path: Path) -> None
         "5000",
         "--target-update-interval",
         "250",
+        "--post-goal-mode",
+        "frozen",
         "--delay",
         "2",
         "--trials",
@@ -107,10 +109,11 @@ def test_sequential_dqn_cli_records_core_hyperparameters(tmp_path: Path) -> None
     run_dir = _run_dir(result.stdout)
     _trial_files(run_dir, [2], 1)
     config = json.loads((run_dir / "delay_2" / "trial_0" / "summary.json").read_text())["config"]
-    assert {key: config[key] for key in ("gamma", "buffer_size", "target_update_interval")} == {
+    assert {key: config[key] for key in ("gamma", "buffer_size", "target_update_interval", "post_goal_mode")} == {
         "gamma": 0.99,
         "buffer_size": 5000,
         "target_update_interval": 250,
+        "post_goal_mode": "frozen",
     }
 
 

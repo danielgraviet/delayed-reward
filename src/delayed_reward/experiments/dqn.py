@@ -39,6 +39,7 @@ def build_dqn_env(spec: EnvSpec, *, seed: int, render_mode: str | None = None) -
         render_mode=render_mode,
         max_steps=spec.max_steps,
         observe_pending_reward=spec.observe_pending_reward,
+        post_goal_mode=spec.post_goal_mode,
     )
 
 

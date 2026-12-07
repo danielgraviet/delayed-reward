@@ -18,7 +18,7 @@ from delayed_reward.config import (
 )
 from delayed_reward.environments.layout import LayoutRandomization
 from delayed_reward.environments.registry import DEFAULT_ENV_ID, KEYDOOR_ENV_ID
-from delayed_reward.environments.reward_delay import DelayedReward
+from delayed_reward.environments.reward_delay import DelayedReward, PostGoalMode
 from delayed_reward.experiments.dqn import train_trial
 from delayed_reward.results.saver import create_delay_dir, create_run_dir, create_trial_dir
 
@@ -78,6 +78,13 @@ def add_dqn_args(parser: argparse.ArgumentParser) -> None:
         "--observe-pending-reward",
         action="store_true",
         help="Append the delayed goal reward's countdown to the observation (needs the goal reward delayed)",
+    )
+    parser.add_argument(
+        "--post-goal-mode",
+        type=PostGoalMode,
+        choices=list(PostGoalMode),
+        default=PostGoalMode.FREE,
+        help="Post-goal waiting behavior during a delayed goal countdown: free (keep moving) or frozen (stay on goal)",
     )
     parser.add_argument("--max-steps", type=int, default=None, help="Episode truncation horizon")
     parser.add_argument("--timesteps", type=int, default=500_000, help="Training timestep cap")
@@ -176,6 +183,7 @@ def dqn_config_from_args(args: argparse.Namespace) -> DQNTrialConfig:
                 randomize=LayoutRandomization.from_names(args.randomize),
                 delayed_reward=args.delayed_reward,
                 observe_pending_reward=args.observe_pending_reward,
+                post_goal_mode=args.post_goal_mode,
             ),
             total_timesteps=args.timesteps,
             schedule_timesteps=args.schedule_timesteps or 0,

@@ -1,4 +1,4 @@
-# Ticket 05: Add `--post-goal-mode {free,frozen}` Ablation to `DelayedRewardWrapper`
+# Ticket 05: Add `--post-goal-mode {free,frozen}` Ablation to `DelayedRewardWrapper` COMPLETED BY GEMINI 4 HYDROGEN 4:58 PM DEC 7TH
 
 ## Research Motivation
 

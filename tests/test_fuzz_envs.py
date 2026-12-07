@@ -11,7 +11,7 @@ from delayed_reward.environments.factory import create_empty_dqn_env, create_key
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
 from delayed_reward.environments.layout import LayoutRandomization
 from delayed_reward.environments.registry import HALLWAY_KEYDOOR_ENV_ID, KEYDOOR_DISTRACTOR_ENV_ID
-from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
+from delayed_reward.environments.reward_delay import DelayedReward, PostGoalMode, RewardDelay
 from delayed_reward.environments.unwrap import minigrid_env
 
 N_KEYDOOR_ACTIONS = len(KeyDoorActionWrapper.ACTIONS)
@@ -28,7 +28,11 @@ def _core_state(env) -> tuple:
     env_id=st.sampled_from([HALLWAY_KEYDOOR_ENV_ID, KEYDOOR_DISTRACTOR_ENV_ID]),
     reward_delay=st.builds(RewardDelay, steps=st.integers(0, 30), target=st.just(DelayedReward.KEY))
     | st.builds(
-        RewardDelay, steps=st.integers(0, 30), target=st.just(DelayedReward.GOAL), observe_countdown=st.booleans()
+        RewardDelay,
+        steps=st.integers(0, 30),
+        target=st.just(DelayedReward.GOAL),
+        observe_countdown=st.booleans(),
+        post_goal_mode=st.sampled_from(PostGoalMode),
     ),
     subgoal_reward=st.sampled_from([0.0, 0.3, 1.0]),
     step_penalty=st.sampled_from([0.0, 0.001]),
@@ -76,14 +80,18 @@ def test_keydoor_stack_invariants(
 
 @given(
     delay=st.integers(0, 15),
+    post_goal_mode=st.sampled_from(PostGoalMode),
     seed=st.integers(0, 2**16),
     actions=st.lists(st.integers(0, 2), min_size=1, max_size=150),
 )
-@example(delay=0, seed=0, actions=[2, 2, 0, 0, 0, 2, 2])
-@example(delay=3, seed=0, actions=[2, 2, 1, 2, 2, 0, 0, 0, 0])
-def test_empty_delayed_reward_invariants(delay, seed, actions) -> None:
+@example(delay=0, post_goal_mode=PostGoalMode.FREE, seed=0, actions=[2, 2, 0, 0, 0, 2, 2])
+@example(delay=3, post_goal_mode=PostGoalMode.FREE, seed=0, actions=[2, 2, 1, 2, 2, 0, 0, 0, 0])
+@example(delay=3, post_goal_mode=PostGoalMode.FROZEN, seed=0, actions=[2, 2, 1, 2, 2, 0, 0, 0, 0])
+def test_empty_delayed_reward_invariants(delay, post_goal_mode, seed, actions) -> None:
     """Each episode pays 0 or 1, exactly ``delay`` steps after goal contact unless truncation cuts it short."""
-    env = create_empty_dqn_env(env_id="MiniGrid-Empty-5x5-v0", seed=seed, delay=delay, max_steps=MAX_STEPS)
+    env = create_empty_dqn_env(
+        env_id="MiniGrid-Empty-5x5-v0", seed=seed, delay=delay, max_steps=MAX_STEPS, post_goal_mode=post_goal_mode
+    )
     env.reset()
     episode_return, step, goal_step = 0.0, 0, None
     try:

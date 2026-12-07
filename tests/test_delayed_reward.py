@@ -15,6 +15,7 @@ from minigrid.wrappers import ReseedWrapper
 from delayed_reward.environments.binary_reward import BinarySuccessRewardWrapper
 from delayed_reward.environments.delayed_reward import DelayedRewardWrapper
 from delayed_reward.environments.nav_actions import NavActionWrapper
+from delayed_reward.environments.reward_delay import PostGoalMode
 from delayed_reward.environments.unwrap import minigrid_env
 
 LEFT, RIGHT, FORWARD = 0, 1, 2
@@ -22,7 +23,9 @@ LEFT, RIGHT, FORWARD = 0, 1, 2
 PATH_TO_GOAL_5X5 = (FORWARD, FORWARD, RIGHT, FORWARD, FORWARD)
 
 
-def make_env(*, delay: int, max_steps: int | None = None, seed: int = 0) -> gym.Env:
+def make_env(
+    *, delay: int, max_steps: int | None = None, seed: int = 0, post_goal_mode: PostGoalMode = PostGoalMode.FREE
+) -> gym.Env:
     """Real MiniGrid stack with navigation actions + delayed reward."""
     kwargs: dict[str, Any] = {}
     if max_steps is not None:
@@ -30,7 +33,7 @@ def make_env(*, delay: int, max_steps: int | None = None, seed: int = 0) -> gym.
     env: gym.Env = gym.make("MiniGrid-Empty-5x5-v0", **kwargs)
     env = NavActionWrapper(env)
     env = BinarySuccessRewardWrapper(env)
-    env = DelayedRewardWrapper(env, delay=delay)
+    env = DelayedRewardWrapper(env, delay=delay, post_goal_mode=post_goal_mode)
     env = ReseedWrapper(env, seeds=(seed,))
     return env
 
@@ -155,6 +158,33 @@ def test_truncation_during_delay_delivers_pending_reward() -> None:
     env.close()
 
     assert len(outcomes) == 2
+    reward, terminated, truncated, info = outcomes[-1]
+    assert reward == 1.0
+    assert terminated is True
+    assert truncated is True
+    assert info.get("delayed_reward_delivered") is True
+
+
+def test_frozen_mode_keeps_pose_locked_and_still_respects_max_steps_truncation() -> None:
+    """In frozen mode, post-goal actions leave pose unchanged while still advancing toward max_steps."""
+    env = make_env(delay=5, max_steps=7, post_goal_mode=PostGoalMode.FROZEN)
+    env.reset()
+    step_sequence(env, PATH_TO_GOAL_5X5)
+    goal_pos = tuple(minigrid_env(env).agent_pos)
+    goal_dir = int(minigrid_env(env).agent_dir)
+
+    outcomes = []
+    for action in (LEFT, FORWARD, RIGHT):
+        _obs, reward, terminated, truncated, info = env.step(action)
+        assert tuple(minigrid_env(env).agent_pos) == goal_pos
+        assert int(minigrid_env(env).agent_dir) == goal_dir
+        outcomes.append((float(reward), bool(terminated), bool(truncated), dict(info)))
+        if terminated or truncated:
+            break
+    env.close()
+
+    assert len(outcomes) == 2
+    assert outcomes[0][:3] == (0.0, False, False)
     reward, terminated, truncated, info = outcomes[-1]
     assert reward == 1.0
     assert terminated is True

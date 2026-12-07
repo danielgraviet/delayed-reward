@@ -12,7 +12,8 @@ from stable_baselines3 import DQN
 from delayed_reward.config import DQNParams, DQNTrialConfig, EnvKind, EnvSpec, EvalSpec
 from delayed_reward.environments.factory import create_keydoor_dqn_env
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
-from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
+from delayed_reward.environments.reward_delay import DelayedReward, PostGoalMode, RewardDelay
+from delayed_reward.environments.unwrap import minigrid_env
 from delayed_reward.experiments.dqn import train_trial
 
 LEFT, RIGHT, FORWARD, PICKUP, TOGGLE = 0, 1, 2, 3, 4
@@ -214,3 +215,53 @@ def test_key_reward_is_the_default_delay_on_keydoor() -> None:
 def test_impossible_delay_settings_are_rejected(spec: dict, message: str) -> None:
     with pytest.raises(ValueError, match=message):
         EnvSpec(**spec)
+
+
+def test_frozen_post_goal_mode_locks_pose_through_countdown() -> None:
+    """In PostGoalMode.FROZEN, agent_pos and agent_dir stay locked on the goal for all d countdown steps."""
+    delay = 4
+    penalty = 0.001
+    env = create_keydoor_dqn_env(
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        seed=0,
+        reward_delay=RewardDelay(
+            steps=delay,
+            target=DelayedReward.GOAL,
+            observe_countdown=True,
+            post_goal_mode=PostGoalMode.FROZEN,
+        ),
+        subgoal_reward=SUBGOAL_REWARD,
+        step_penalty=penalty,
+        max_steps=100,
+    )
+    env.reset()
+    try:
+        goal_obs = None
+        info: dict[str, object] = {}
+        for action in PATH_TO_GOAL_6X6:
+            goal_obs, _reward, terminated, truncated, info = env.step(action)
+            assert not terminated and not truncated
+        assert info.get("goal_reached") is True
+        assert goal_obs is not None
+
+        core = minigrid_env(env)
+        goal_pos = tuple(int(v) for v in core.agent_pos)
+        goal_dir = int(core.agent_dir)
+
+        countdowns: list[tuple[float, ...]] = [tuple(round(float(v), 4) for v in goal_obs[-MASK_SIZE - 2 : -MASK_SIZE])]
+        total_post_goal_rewards: list[float] = []
+        for idx, action in enumerate((LEFT, FORWARD, RIGHT, LEFT)):
+            obs, reward, terminated, truncated, _info = env.step(action)
+            assert tuple(int(v) for v in core.agent_pos) == goal_pos
+            assert int(core.agent_dir) == goal_dir
+            assert np.array_equal(obs[: -MASK_SIZE - 2], goal_obs[: -MASK_SIZE - 2])
+            assert np.array_equal(obs[-MASK_SIZE:], goal_obs[-MASK_SIZE:])
+            countdowns.append(tuple(round(float(v), 4) for v in obs[-MASK_SIZE - 2 : -MASK_SIZE]))
+            total_post_goal_rewards.append(float(reward))
+            assert not truncated
+            assert terminated is (idx == delay - 1)
+    finally:
+        env.close()
+
+    assert countdowns == [(1.0, 1.0), (1.0, 0.75), (1.0, 0.5), (1.0, 0.25), (0.0, 0.0)]
+    assert total_post_goal_rewards == [0.0, 0.0, 0.0, 1.0]

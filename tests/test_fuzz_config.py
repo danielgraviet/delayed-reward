@@ -33,7 +33,7 @@ from delayed_reward.environments.registry import (
     KEYDOOR_DISTRACTOR_ENV_ID,
     KEYDOOR_ENV_ID,
 )
-from delayed_reward.environments.reward_delay import DelayedReward
+from delayed_reward.environments.reward_delay import DelayedReward, PostGoalMode
 
 ANY_INT = st.integers(min_value=-5, max_value=3_000_000)
 EDGE_FLOATS = st.sampled_from([math.nan, math.inf, -math.inf, 0.0, -0.0, -1.0, 1.0, 1e-12, 1e300])
@@ -51,6 +51,7 @@ FIELD_VALUES = {
     "env.step_penalty": ANY_FLOAT,
     "env.randomize": st.builds(LayoutRandomization, st.booleans(), st.booleans(), st.booleans()),
     "env.observe_pending_reward": st.booleans(),
+    "env.post_goal_mode": st.sampled_from(PostGoalMode),
     "env.delayed_reward": st.sampled_from(DelayedReward),
     "params.learning_rate": ANY_FLOAT,
     "params.lr_schedule": st.sampled_from(LRSchedule),
@@ -180,6 +181,7 @@ DQN_FLAGS = {
     "--gamma": st.sampled_from(["0.99", "0.999", "-0.1", "1.5", "nan"]),
     "--buffer-size": st.sampled_from(["150000", "5000", "1", "0", "-1"]),
     "--target-update-interval": st.sampled_from(["1000", "250", "1", "0", "-3"]),
+    "--post-goal-mode": st.sampled_from(["free", "frozen", "bogus"]),
     "--lr-schedule": st.sampled_from(["constant", "linear", "cosine"]),
     "--lr-final": st.sampled_from(["0", "1e-5", "1", "nan"]),
     "--eval-every-episodes": st.sampled_from(["0", "20", "-2"]),

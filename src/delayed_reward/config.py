@@ -24,7 +24,7 @@ from delayed_reward.environments.registry import (
     fixed_layout_source,
     supports_layout_randomization,
 )
-from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
+from delayed_reward.environments.reward_delay import DelayedReward, PostGoalMode, RewardDelay
 
 
 class EnvKind(StrEnum):
@@ -74,7 +74,9 @@ class EnvSpec:
     ``step_penalty`` apply to the key-door kind only. ``delayed_reward`` picks the
     reward that ``delay`` holds back: the key reward (key-door default) or the goal
     reward (the only choice on the empty env). ``observe_pending_reward`` puts the
-    goal reward's countdown in the observation.
+    goal reward's countdown in the observation, and ``post_goal_mode`` sets
+    whether the agent keeps moving (``free``) or stays frozen on the goal tile
+    (``frozen``) during it.
     """
 
     kind: EnvKind = EnvKind.EMPTY
@@ -86,9 +88,11 @@ class EnvSpec:
     randomize: LayoutRandomization = NO_RANDOMIZATION
     delayed_reward: DelayedReward | None = None
     observe_pending_reward: bool = False
+    post_goal_mode: PostGoalMode = PostGoalMode.FREE
 
     def __post_init__(self) -> None:
         _coerce(self, "kind", EnvKind)
+        _coerce(self, "post_goal_mode", PostGoalMode)
         if not self.env_id:
             object.__setattr__(self, "env_id", self.kind.default_env_id)
         if self.delay < 0:
@@ -128,6 +132,7 @@ class EnvSpec:
             steps=self.delay,
             target=self.delayed_reward or DelayedReward.GOAL,
             observe_countdown=self.observe_pending_reward,
+            post_goal_mode=self.post_goal_mode,
         )
 
 
@@ -278,6 +283,7 @@ class DQNTrialConfig:
             "max_steps": env.max_steps,
             "observation": "fully-observed encoded grid plus normalized agent pose",
             "observe_pending_reward": env.observe_pending_reward,
+            "post_goal_mode": env.post_goal_mode.value,
             "network": list(params.network),
             "learning_rate": params.learning_rate,
             "lr_schedule": params.lr_schedule.value,

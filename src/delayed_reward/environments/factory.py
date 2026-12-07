@@ -28,7 +28,7 @@ from delayed_reward.environments.registry import (
     KEYDOOR_ENV_ID,
     supports_layout_randomization,
 )
-from delayed_reward.environments.reward_delay import NO_DELAY, DelayedReward, RewardDelay
+from delayed_reward.environments.reward_delay import NO_DELAY, DelayedReward, PostGoalMode, RewardDelay
 from delayed_reward.environments.step_penalty import StepPenaltyWrapper
 from delayed_reward.environments.subgoal_delayed_reward import (
     SubgoalDelayedRewardWrapper,
@@ -43,13 +43,21 @@ def _make(env_id: str, *, render_mode: str | None, max_steps: int | None, **kwar
     return gym.make(env_id, render_mode=render_mode, **kwargs)
 
 
-def _empty_env(*, env_id: str, seed: int, delay: int, render_mode: str | None, max_steps: int | None) -> gym.Env:
+def _empty_env(
+    *,
+    env_id: str,
+    seed: int,
+    delay: int,
+    render_mode: str | None,
+    max_steps: int | None,
+    post_goal_mode: PostGoalMode = PostGoalMode.FREE,
+) -> gym.Env:
     """Fully observed Empty MiniGrid with the delayed binary goal reward, reseeded every episode."""
     env = _make(env_id, render_mode=render_mode, max_steps=max_steps)
     env = NavActionWrapper(env)
     env = FullyObsWrapper(env)
     env = BinarySuccessRewardWrapper(env)
-    env = DelayedRewardWrapper(env, delay=delay)
+    env = DelayedRewardWrapper(env, delay=delay, post_goal_mode=post_goal_mode)
     return FixedSeedWrapper(env, seed)
 
 
@@ -60,6 +68,7 @@ def create_empty_env(
     delay: int = 0,
     render_mode: str | None = None,
     max_steps: int | None = None,
+    post_goal_mode: PostGoalMode = PostGoalMode.FREE,
 ) -> MinigridAdapter:
     """Build a fixed Empty Minigrid with optional delayed goal reward, for the tabular agent.
 
@@ -72,8 +81,18 @@ def create_empty_env(
         Episode truncation horizon. ``None`` keeps MiniGrid's default
         (``4 * size**2``, 400 on Empty-10x10). A pending delayed reward is
         delivered at truncation, so delays longer than this horizon are cut short.
+    post_goal_mode:
+        Whether the agent keeps moving (``free``) or stays frozen on the goal
+        tile (``frozen``) during the countdown.
     """
-    env = _empty_env(env_id=env_id, seed=seed, delay=delay, render_mode=render_mode, max_steps=max_steps)
+    env = _empty_env(
+        env_id=env_id,
+        seed=seed,
+        delay=delay,
+        render_mode=render_mode,
+        max_steps=max_steps,
+        post_goal_mode=post_goal_mode,
+    )
     return MinigridAdapter(env, encoder=PoseEncoder())
 
 
@@ -85,6 +104,7 @@ def create_empty_dqn_env(
     render_mode: str | None = None,
     max_steps: int | None = None,
     observe_pending_reward: bool = False,
+    post_goal_mode: PostGoalMode = PostGoalMode.FREE,
 ) -> gym.Env:
     """Create a Gymnasium MiniGrid env with a flat numeric DQN observation.
 
@@ -92,7 +112,14 @@ def create_empty_dqn_env(
     appended pending-reward slots; when False those two slots stay zero so
     observation shape matches across conditions (see ``PendingRewardObservationWrapper``).
     """
-    env = _empty_env(env_id=env_id, seed=seed, delay=delay, render_mode=render_mode, max_steps=max_steps)
+    env = _empty_env(
+        env_id=env_id,
+        seed=seed,
+        delay=delay,
+        render_mode=render_mode,
+        max_steps=max_steps,
+        post_goal_mode=post_goal_mode,
+    )
     env = DQNObservationWrapper(env)
     return PendingRewardObservationWrapper(env, delay=delay, enabled=observe_pending_reward)
 
@@ -155,7 +182,7 @@ def create_keydoor_dqn_env(
         env, delay=0 if delays_goal else reward_delay.steps, subgoal_reward=subgoal_reward
     )
     if delays_goal:
-        env = DelayedRewardWrapper(env, delay=reward_delay.steps)
+        env = DelayedRewardWrapper(env, delay=reward_delay.steps, post_goal_mode=reward_delay.post_goal_mode)
     if step_penalty:
         env = StepPenaltyWrapper(env, penalty=step_penalty)
     env = SeedOnceWrapper(env, seed) if randomize.any else FixedSeedWrapper(env, seed)
