@@ -26,7 +26,12 @@ def _core_state(env) -> tuple:
 
 @given(
     env_id=st.sampled_from([HALLWAY_KEYDOOR_ENV_ID, KEYDOOR_DISTRACTOR_ENV_ID]),
-    reward_delay=st.builds(RewardDelay, steps=st.integers(0, 30), target=st.just(DelayedReward.KEY))
+    reward_delay=st.builds(
+        RewardDelay,
+        steps=st.integers(0, 30),
+        target=st.just(DelayedReward.KEY),
+        observe_countdown=st.booleans(),
+    )
     | st.builds(
         RewardDelay,
         steps=st.integers(0, 30),

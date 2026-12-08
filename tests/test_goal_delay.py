@@ -207,9 +207,6 @@ def test_key_reward_is_the_default_delay_on_keydoor() -> None:
     ("spec", "message"),
     [
         pytest.param({"kind": EnvKind.EMPTY, "delayed_reward": DelayedReward.KEY}, "has no key", id="key-on-empty"),
-        pytest.param(
-            {"kind": EnvKind.KEYDOOR, "observe_pending_reward": True}, "needs delayed_reward goal", id="observe-key"
-        ),
     ],
 )
 def test_impossible_delay_settings_are_rejected(spec: dict, message: str) -> None:

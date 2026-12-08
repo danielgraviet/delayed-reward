@@ -39,12 +39,14 @@ class DQNObservationWrapper(gym.ObservationWrapper):
 
 
 class PendingRewardObservationWrapper(gym.ObservationWrapper):
-    """Append whether a delayed goal reward is pending and the share of its countdown left.
+    """Append whether a delayed reward is pending and the share of its countdown left.
 
     Without these two values the delayed reward is not a function of the
     observation: the agent cannot tell a step that will be paid from an
     identical-looking one that will not. With them, delay is a pure
-    credit-assignment problem. Needs a ``DelayedRewardWrapper`` inside the stack.
+    credit-assignment problem. Reads ``steps_until_reward`` from whichever
+    delayed-reward wrapper sits inside the stack (``DelayedRewardWrapper`` or
+    ``SubgoalDelayedRewardWrapper``).
 
     When ``enabled=False``, the wrapper keeps the same ``+2`` observation
     shape and fills those two slots with zeros so hidden-countdown and

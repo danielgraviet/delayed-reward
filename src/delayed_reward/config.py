@@ -74,9 +74,9 @@ class EnvSpec:
     ``step_penalty`` apply to the key-door kind only. ``delayed_reward`` picks the
     reward that ``delay`` holds back: the key reward (key-door default) or the goal
     reward (the only choice on the empty env). ``observe_pending_reward`` puts the
-    goal reward's countdown in the observation, and ``post_goal_mode`` sets
+    delayed reward's countdown in the observation, and ``post_goal_mode`` sets
     whether the agent keeps moving (``free``) or stays frozen on the goal tile
-    (``frozen``) during it.
+    (``frozen``) during a delayed goal countdown.
     """
 
     kind: EnvKind = EnvKind.EMPTY
@@ -109,10 +109,6 @@ class EnvSpec:
             _coerce(self, "delayed_reward", DelayedReward)
         if self.delayed_reward is DelayedReward.KEY and not self.is_keydoor:
             raise ValueError("delayed_reward key requires env kind keydoor (the empty env has no key)")
-        if self.observe_pending_reward and self.delayed_reward is not DelayedReward.GOAL:
-            raise ValueError(
-                "observe_pending_reward needs delayed_reward goal (it observes the goal reward's countdown)"
-            )
         if self.randomize.any and self.kind is not EnvKind.KEYDOOR:
             raise ValueError("layout randomization requires env kind keydoor")
         if self.randomize.any and not supports_layout_randomization(self.env_id):

@@ -77,7 +77,7 @@ def add_dqn_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--observe-pending-reward",
         action="store_true",
-        help="Append the delayed goal reward's countdown to the observation (needs the goal reward delayed)",
+        help="Append the delayed reward's countdown to the observation",
     )
     parser.add_argument(
         "--post-goal-mode",

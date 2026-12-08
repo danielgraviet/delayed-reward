@@ -38,6 +38,13 @@ class SubgoalDelayedRewardWrapper[ObsType, ActType](gym.Wrapper[ObsType, ActType
         self._pending: deque[tuple[int, int, float]] = deque()
         self._global_step = 0
 
+    @property
+    def steps_until_reward(self) -> int | None:
+        """Steps left before the held subgoal reward is paid; None when no reward is pending."""
+        if not self._pending:
+            return None
+        return self._pending[0][0] - self._global_step
+
     def reset(
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[ObsType, dict[str, Any]]:

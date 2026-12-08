@@ -142,8 +142,8 @@ def create_keydoor_dqn_env(
     default) only the key-pickup subgoal reward is delayed and reaching the goal
     pays instantly (see ``SubgoalDelayedRewardWrapper``). With ``DelayedReward.GOAL``
     the key reward is paid at pickup and the goal reward is held for the delay
-    while the episode continues (see ``DelayedRewardWrapper``); its countdown can
-    be observed (see ``PendingRewardObservationWrapper``).
+    while the episode continues (see ``DelayedRewardWrapper``). In either mode,
+    its countdown can be observed via ``PendingRewardObservationWrapper``.
 
     ``num_distractors`` scatters that many cosmetic, non-interactive colored
     tiles on the agent's side of the room (see ``environments.distractors``)
@@ -187,6 +187,6 @@ def create_keydoor_dqn_env(
         env = StepPenaltyWrapper(env, penalty=step_penalty)
     env = SeedOnceWrapper(env, seed) if randomize.any else FixedSeedWrapper(env, seed)
     env = DQNObservationWrapper(env)
-    if delays_goal:
+    if delays_goal or reward_delay.observe_countdown:
         env = PendingRewardObservationWrapper(env, delay=reward_delay.steps, enabled=reward_delay.observe_countdown)
     return ActionMaskObservationWrapper(env)

@@ -1,4 +1,4 @@
-# Ticket 06: Support `--observe-pending-reward` When Delaying the Key Subgoal Reward
+# Ticket 06: Support `--observe-pending-reward` When Delaying the Key Subgoal Reward COMPLETED BY GEMINI 4 HYDROGEN 5:02 PM DEC 7TH
 
 ## Research Motivation
 

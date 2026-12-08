@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import numpy as np
-import pytest
 from hypothesis import given, strategies as st
 
 from delayed_reward.config import EnvKind, EnvSpec
 from delayed_reward.environments.factory import create_empty_dqn_env
+from delayed_reward.environments.reward_delay import DelayedReward
 
 FORWARD, RIGHT = 2, 1
 PATH_TO_GOAL_5X5 = (FORWARD, FORWARD, RIGHT, FORWARD, FORWARD)
@@ -65,9 +65,11 @@ def test_hidden_countdown_keeps_shape_and_zeroes_slots_during_delay() -> None:
         observed.close()
 
 
-def test_pending_reward_observation_needs_the_empty_env() -> None:
-    with pytest.raises(ValueError, match="observe_pending_reward"):
-        EnvSpec(kind=EnvKind.KEYDOOR, observe_pending_reward=True)
+def test_pending_reward_observation_supports_key_delay() -> None:
+    spec = EnvSpec(kind=EnvKind.KEYDOOR, delay=4, delayed_reward=DelayedReward.KEY, observe_pending_reward=True)
+    assert spec.reward_delay.target is DelayedReward.KEY
+    assert spec.reward_delay.observe_countdown is True
+    assert spec.reward_delay.steps == 4
 
 
 def _paid_observation_seen_unpaid(delay: int, actions: list[int], *, observe: bool, seed: int) -> bool:

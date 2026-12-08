@@ -40,8 +40,6 @@ class RewardDelay:
         object.__setattr__(self, "post_goal_mode", PostGoalMode(self.post_goal_mode))
         if self.steps < 0:
             raise ValueError(f"delay steps must be >= 0, got {self.steps}")
-        if self.observe_countdown and self.target is not DelayedReward.GOAL:
-            raise ValueError("observe_countdown needs the goal reward to be the delayed one")
 
 
 NO_DELAY = RewardDelay()

@@ -192,7 +192,7 @@ DQN_FLAGS = {
     "--delay": st.sampled_from(["0", "5", "-1"]),
     "--trials": st.sampled_from(["2", "0"]),
 }
-DQN_SWITCHES = ["--double-dqn", "--stop-on-sustained"]
+DQN_SWITCHES = ["--double-dqn", "--stop-on-sustained", "--observe-pending-reward"]
 
 
 @given(

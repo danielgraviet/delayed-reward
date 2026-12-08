@@ -12,7 +12,9 @@ import pytest
 from minigrid.wrappers import FullyObsWrapper, ReseedWrapper
 
 from delayed_reward.environments.binary_reward import BinarySuccessRewardWrapper
+from delayed_reward.environments.factory import create_keydoor_dqn_env
 from delayed_reward.environments.keydoor_actions import KeyDoorActionWrapper
+from delayed_reward.environments.reward_delay import DelayedReward, RewardDelay
 from delayed_reward.environments.subgoal_delayed_reward import (
     SubgoalDelayedRewardWrapper,
 )
@@ -180,3 +182,41 @@ def test_pending_subgoal_reward_is_flushed_on_truncation() -> None:
     assert reward == 1.0
     assert info["subgoal_reward_delivered"] is True
     assert info["subgoal_reward_origin_step"] == PICKUP_STEP_INDEX + 1
+
+
+def test_observe_pending_key_subgoal_countdown_and_step_penalty() -> None:
+    """DelayedReward.KEY with observe_countdown=True exposes the key countdown while keeping step_penalty active."""
+    delay = 4
+    penalty = 0.001
+    subgoal_reward = 0.3
+    mask_size = len(KeyDoorActionWrapper.ACTIONS)
+    env = create_keydoor_dqn_env(
+        env_id="MiniGrid-DoorKey-6x6-v0",
+        seed=0,
+        reward_delay=RewardDelay(steps=delay, target=DelayedReward.KEY, observe_countdown=True),
+        subgoal_reward=subgoal_reward,
+        step_penalty=penalty,
+    )
+    obs, _ = env.reset()
+    countdowns = [tuple(round(float(v), 4) for v in obs[-mask_size - 2 : -mask_size])]
+    rewards: list[float] = []
+    try:
+        for action in PATH_TO_GOAL_6X6:
+            obs, reward, terminated, _truncated, _info = env.step(action)
+            countdowns.append(tuple(round(float(v), 4) for v in obs[-mask_size - 2 : -mask_size]))
+            rewards.append(float(reward))
+            if terminated:
+                break
+    finally:
+        env.close()
+
+    assert countdowns[: PICKUP_STEP_INDEX + 1] == [(0.0, 0.0), (0.0, 0.0)]
+    assert countdowns[PICKUP_STEP_INDEX + 1 : PICKUP_STEP_INDEX + 6] == [
+        (1.0, 1.0),
+        (1.0, 0.75),
+        (1.0, 0.5),
+        (1.0, 0.25),
+        (0.0, 0.0),
+    ]
+    assert rewards[PICKUP_STEP_INDEX + delay] == pytest.approx(subgoal_reward - penalty)
+    assert sum(rewards) == pytest.approx(1.0 + subgoal_reward - len(PATH_TO_GOAL_6X6) * penalty)
