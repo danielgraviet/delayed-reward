@@ -146,6 +146,7 @@ class DQNParams:
     batch_size: int = 64
     gamma: float = 0.995
     train_freq: int = 4
+    n_steps: int = 1
     target_update_interval: int = 1_000
     exploration_fraction: float = 0.4
     exploration_initial_eps: float = 1.0
@@ -162,7 +163,7 @@ class DQNParams:
         if self.lr_schedule is LRSchedule.LINEAR:
             _in_range("lr_final", self.lr_final, 0, self.learning_rate)
         _require(math.isfinite(self.lr_final), f"lr_final must be finite, got {self.lr_final}")
-        for name in ("buffer_size", "batch_size", "train_freq", "target_update_interval"):
+        for name in ("buffer_size", "batch_size", "train_freq", "n_steps", "target_update_interval"):
             _at_least(name, getattr(self, name), 1)
         _at_least("learning_starts", self.learning_starts, 0)
         _in_range("gamma", self.gamma, 0, 1)
@@ -240,6 +241,11 @@ class DQNTrialConfig:
             object.__setattr__(self, "schedule_timesteps", self.total_timesteps)
         if not 1 <= self.schedule_timesteps <= self.total_timesteps:
             raise ValueError("schedule_timesteps must be in [1, total_timesteps]")
+        if self.reward_attribution is RewardAttribution.ORIGIN and self.params.n_steps != 1:
+            raise ValueError(
+                "reward_attribution origin requires n_steps == 1 "
+                "(NStepReplayBuffer buffers transitions across steps before insertion)"
+            )
 
     @property
     def delay(self) -> int:
@@ -290,6 +296,7 @@ class DQNTrialConfig:
             "batch_size": params.batch_size,
             "gamma": params.gamma,
             "train_freq": params.train_freq,
+            "n_steps": params.n_steps,
             "target_update_interval": params.target_update_interval,
             "exploration_fraction": params.exploration_fraction,
             "exploration_initial_eps": params.exploration_initial_eps,

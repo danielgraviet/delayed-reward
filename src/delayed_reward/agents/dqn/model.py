@@ -39,6 +39,7 @@ def build_model(config: DQNTrialConfig, env: gym.Env) -> DQN:
         batch_size=params.batch_size,
         gamma=params.gamma,
         train_freq=params.train_freq,
+        n_steps=params.n_steps,
         target_update_interval=params.target_update_interval,
         exploration_fraction=params.exploration_fraction * config.schedule_fraction,
         exploration_initial_eps=params.exploration_initial_eps,

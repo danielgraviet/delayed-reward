@@ -1,4 +1,4 @@
-# Ticket 07: Wire `--n-steps` into `DQNParams` and SB3 `DQN` / `DoubleDQN`
+# Ticket 07: Wire `--n-steps` into `DQNParams` and SB3 `DQN` / `DoubleDQN` COMPLETED BY GEMINI 4 HYDROGEN 5:05 PM DEC 7TH
 
 ## Research Motivation
 

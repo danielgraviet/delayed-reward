@@ -113,6 +113,12 @@ def add_dqn_args(parser: argparse.ArgumentParser) -> None:
         help="Target network synchronization period in timesteps",
     )
     parser.add_argument(
+        "--n-steps",
+        type=int,
+        default=1,
+        help="Multi-step TD return horizon n >= 1 (1 = standard 1-step TD; >1 uses SB3 NStepReplayBuffer)",
+    )
+    parser.add_argument(
         "--lr-schedule",
         type=LRSchedule,
         choices=list(LRSchedule),
@@ -194,6 +200,7 @@ def dqn_config_from_args(args: argparse.Namespace) -> DQNTrialConfig:
                 double_dqn=args.double_dqn,
                 gamma=args.gamma,
                 buffer_size=args.buffer_size,
+                n_steps=args.n_steps,
                 target_update_interval=args.target_update_interval,
             ),
             eval=EvalSpec(

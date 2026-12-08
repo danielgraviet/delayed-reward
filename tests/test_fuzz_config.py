@@ -23,6 +23,7 @@ from delayed_reward.config import (
     EnvSpec,
     EvalSpec,
     LRSchedule,
+    RewardAttribution,
     TabularTrialConfig,
     config_mismatches,
 )
@@ -59,6 +60,7 @@ FIELD_VALUES = {
     "params.gamma": ANY_FLOAT,
     "params.buffer_size": ANY_INT,
     "params.batch_size": ANY_INT,
+    "params.n_steps": ANY_INT,
     "params.exploration_fraction": ANY_FLOAT,
     "params.exploration_final_eps": ANY_FLOAT,
     "eval.every_episodes": MAYBE_INT,
@@ -69,6 +71,7 @@ FIELD_VALUES = {
     "eval.stop_on_sustained": st.booleans(),
     "total_timesteps": ANY_INT,
     "schedule_timesteps": ANY_INT,
+    "reward_attribution": st.sampled_from(RewardAttribution),
     "seed": ANY_INT,
     "trial": ANY_INT,
 }
@@ -181,6 +184,8 @@ DQN_FLAGS = {
     "--gamma": st.sampled_from(["0.99", "0.999", "-0.1", "1.5", "nan"]),
     "--buffer-size": st.sampled_from(["150000", "5000", "1", "0", "-1"]),
     "--target-update-interval": st.sampled_from(["1000", "250", "1", "0", "-3"]),
+    "--n-steps": st.sampled_from(["1", "4", "0", "-2"]),
+    "--reward-attribution": st.sampled_from(["arrival", "origin", "bogus"]),
     "--post-goal-mode": st.sampled_from(["free", "frozen", "bogus"]),
     "--lr-schedule": st.sampled_from(["constant", "linear", "cosine"]),
     "--lr-final": st.sampled_from(["0", "1e-5", "1", "nan"]),
